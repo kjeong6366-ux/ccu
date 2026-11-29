@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>의학용어 문제풀이</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: calm study desk — clinical, exact, encouraging; a nursing student drilling before the national exam.
+IDEA: the word-part card — every medical term splits into prefix | root | suffix like a labelled specimen.
+PICTURE: the quiz card itself, large; after answering, the term breaks into coloured parts beside an organ drawing.
+COLOUR and TYPE: white ground, deep teal field (#0b5566), coral prefix, teal root, violet suffix; IBM Plex Sans KR + Space Grotesk for Latin terms.
+LAYOUT: teal band with quiz card | illustration + progress grid; then exam facts, word-part cheat sheet, sources.
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0a171b);--ink:light-dark(#112227,#e4eef0);--muted:light-dark(#506a70,#9db4b9);
+  --teal:#0b5566;--teal2:#08414e;--card:light-dark(#ffffff,#10252b);--line:light-dark(#d6e3e6,#21414a);
+  --soft:light-dark(#f2f8f9,#0d1f24);--pre:#e8604c;--root:#0f8a8a;--suf:#6b4fc6;
+  --ok:light-dark(#1d8a4e,#4fd18a);--bad:light-dark(#c63b3b,#ff7a7a);
+  --okbg:light-dark(#e8f6ee,#123222);--badbg:light-dark(#fcebeb,#3a1717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.hero{background:var(--teal);color:#e8f4f6}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+.sub{margin:0 0 20px;color:#b7d7de;max-width:62ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.chip{font:500 14px "IBM Plex Sans KR",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #3f8594;background:transparent;color:#e8f4f6;cursor:pointer}
+.chip[aria-pressed=true]{background:#fff;color:var(--teal);border-color:#fff}
+.score{margin-left:auto;font:500 15px "IBM Plex Sans KR";color:#d3eaee;white-space:nowrap}
+.score b{font:700 22px "Space Grotesk";color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:start}
+.card{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(18px,2.6vw,30px);box-shadow:0 12px 32px rgba(0,0,0,.2)}
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:14px;margin-bottom:10px}
+.tag{display:inline-block;font-size:13px;font-weight:500;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.term{font:700 clamp(30px,4.6vw,46px)/1.1 "Space Grotesk","IBM Plex Sans KR",sans-serif;margin:4px 0 10px;overflow-wrap:anywhere}
+.qtext{font-size:17px;margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;min-height:52px;padding:12px 16px;font:500 16px "IBM Plex Sans KR",sans-serif;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--root)}
+.opt .n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font:700 14px "Space Grotesk"}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .n{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad .n{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+button:focus-visible{outline:3px solid var(--pre);outline-offset:2px}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{font:500 15px "IBM Plex Sans KR",sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff;margin-left:auto}
+.reveal{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.verdict{font-weight:700;font-size:18px;margin:0 0 12px}
+.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}
+.parts{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:0 0 14px}
+.part{border-radius:10px;padding:6px 12px;color:#fff;text-align:center}
+.part b{display:block;font:700 18px "Space Grotesk",sans-serif}
+.part span{font-size:13px}
+.part.p{background:var(--pre)}.part.r{background:var(--root)}.part.s{background:var(--suf)}.part.c{background:light-dark(#8aa3a8,#45636a)}
+.reveal h3{font-size:15px;margin:16px 0 6px;color:var(--muted);font-weight:500}
+.reveal p{margin:0 0 6px}
+.reveal ul{margin:0;padding-left:20px}
+.exam{display:flex;flex-wrap:wrap;gap:6px}
+.side{display:grid;gap:20px}
+.ill{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 12px 32px rgba(0,0,0,.2);color:var(--ink)}
+.ill .fig{aspect-ratio:1/1;max-height:300px;margin:0 auto;display:grid;place-items:center}
+.ill svg{width:100%;height:100%}
+.ill p{text-align:center;margin:8px 0 0;color:var(--muted);font-size:14px}
+.prog h3{margin:0 0 10px;font-size:15px;font-weight:500;color:var(--muted)}
+.dots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.dot{aspect-ratio:1;min-height:32px;border-radius:8px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font:500 13px "Space Grotesk";cursor:pointer}
+.dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}.dot.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.dot.cur{outline:2.5px solid var(--pre);outline-offset:1px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 22px;max-width:70ch}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.fact{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--soft)}
+.fact .k{font-size:14px;color:var(--muted);margin:0}
+.fact .v{font:700 clamp(26px,3vw,34px)/1.1 "Space Grotesk","IBM Plex Sans KR";margin:6px 0 8px;color:var(--teal)}
+:root[data-theme=dark] .fact .v{color:#5cc6d6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fact .v{color:#5cc6d6}}
+.fact p{margin:0;font-size:15px}
+.notice{margin-top:18px;border-left:4px solid var(--pre);background:var(--soft);padding:16px 18px;border-radius:0 12px 12px 0}
+.notice p{margin:0}
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--teal);color:#fff;font-weight:500}
+td.w{font:700 16px "Space Grotesk",sans-serif;white-space:nowrap}
+td.w.p{color:var(--pre)}td.w.r{color:var(--root)}td.w.s{color:var(--suf)}
+.src{font-size:14px;color:var(--muted)}.src a{color:inherit}
+@media(max-width:960px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.ill .fig{max-height:190px}.side,.facts{grid-template-columns:minmax(0,1fr)}.score{margin-left:0;width:100%}.dots{grid-template-columns:repeat(6,minmax(0,1fr))}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:6em}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-5.5em;color:var(--muted);font:400 13px "IBM Plex Sans KR"}}
+@media(prefers-reduced-motion:no-preference){.reveal,.ill .fig svg{animation:up .35s ease-out}@keyframes up{from{opacity:0;transform:translateY(6px)}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap">
+    <h1>의학용어 문제풀이</h1>
+    <p class="sub">접두사·어근·접미사·약어 24문제. 답을 고르면 용어를 조각으로 나눈 풀이, 그림, 국가시험에서 연결되는 과목이 함께 나옵니다.</p>
+    <div class="bar" id="filters" role="group" aria-label="유형 선택"></div>
+    <div class="grid">
+      <article class="card" id="quiz" aria-live="polite"></article>
+      <aside class="side">
+        <div class="ill" id="ill"></div>
+        <div class="ill prog">
+          <h3>진행 현황</h3>
+          <div class="dots" id="dots"></div>
+          <div class="legend"><span><i style="background:var(--ok)"></i>정답</span><span><i style="background:var(--bad)"></i>오답</span><span><i style="background:var(--soft);border:1px solid var(--line)"></i>안 푼 문제</span></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band">
+    <div class="wrap">
+      <h2>간호사 국가시험, 지금 알아둘 것</h2>
+      <p class="lead">현재 시험은 8과목으로 치르고, 2028년 제68회부터는 과목 통합과 컴퓨터 시험 도입이 추진됩니다.</p>
+      <div class="facts">
+        <div class="fact"><p class="k">현행 시험 구성</p><p class="v">8과목 295문항</p><p>성인·모성·아동·지역사회·정신·간호관리·기본간호학과 보건의약관계법규.</p></div>
+        <div class="fact"><p class="k">제66회 (2026년)</p><p class="v">합격률 95.4%</p><p>2026년 1월 23일(금) 시행, 2월 12일 발표. 2만 5,092명 합격.</p></div>
+        <div class="fact"><p class="k">제67회 (2027년)</p><p class="v">2027년 1월 예정</p><p>최근 두 해는 1월 넷째 주 금요일에 치러졌습니다. 정확한 날짜와 접수 기간은 국시원 공고로 확인하세요.</p></div>
+        <div class="fact"><p class="k">제68회 (2028년)부터</p><p class="v">과목 통합 추진</p><p>과목 통합·문항 수 조정, 컴퓨터 시험(CBT) 도입, 멀티미디어 사례형 문항 확대를 단계적으로 추진합니다.</p></div>
+      </div>
+      <div class="notice"><p><b>"국시 연결" 표시를 읽는 법:</b> 간호사 국가시험 문항은 원칙적으로 공개되지 않아, 특정 용어가 몇 회에 출제됐는지는 공식 자료로 확인할 수 없습니다. 이 페이지의 국시 연결 표시는 그 용어가 시험 과목과 국시원 직무영역(8개 영역) 중 어디에서 다뤄지는지를 보여 줍니다. 시중 문제집의 "기출" 표시는 수험생 복원 문항일 수 있습니다.</p></div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <h2>자주 쓰는 용어 조각</h2>
+      <p class="lead">조각의 뜻을 알면 처음 보는 용어도 풀립니다. 색은 위 풀이 카드와 같습니다: <span style="color:var(--pre);font-weight:700">접두사</span> · <span style="color:var(--root);font-weight:700">어근</span> · <span style="color:var(--suf);font-weight:700">접미사</span></p>
+      <table class="stack">
+        <thead><tr><th>조각</th><th>뜻</th><th>예시</th></tr></thead>
+        <tbody id="cheat"></tbody>
+      </table>
+      <p class="src" style="margin-top:22px">출처: <a href="https://www.kuksiwon.or.kr">한국보건의료인국가시험원</a> · <a href="https://www.medifonews.com/news/article.html?no=211285">메디포뉴스, 제66회 합격자 발표</a> · <a href="https://www.ytn.co.kr/_ln/0103_202607131402523982">YTN, 2028년 국시 개편</a> · <a href="https://biz.newdaily.co.kr/site/data/html/2020/01/10/2020011000044.amp.html">뉴데일리, 8과목 295문항</a>. 수치 기준값은 일반 교과서 기준이며 교재·기관에 따라 조금 다를 수 있습니다. 학습용 자료입니다.</p>
+    </div>
+  </section>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-heart" viewBox="0 0 200 200"><path d="M100 172C40 128 22 98 22 70a38 38 0 0 1 78-18 38 38 0 0 1 78 18c0 28-18 58-78 102Z" fill="#e8604c"/><path d="M100 172C60 140 44 116 40 92" stroke="#fff" stroke-opacity=".35" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M84 40V18M116 40V12" stroke="#c9483a" stroke-width="12" stroke-linecap="round"/><path d="M30 112h40l10-22 16 44 12-30h62" stroke="#fff" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-liver" viewBox="0 0 200 200"><path d="M20 86c10-34 70-44 120-38 30 4 44 18 40 34-6 26-40 22-58 40-18 20-28 46-52 46-34 0-60-46-50-82Z" fill="#a8483f"/><path d="M118 58c-6 30-20 50-30 108" stroke="#7d332c" stroke-width="5" fill="none"/><path d="M40 82c14-18 50-26 80-24" stroke="#fff" stroke-opacity=".3" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="100" cy="150" rx="14" ry="10" fill="#7fae4a"/></symbol>
+    <symbol id="i-stomach" viewBox="0 0 200 200"><path d="M92 18v28c0 12 12 18 20 22 34 16 50 44 44 74-6 34-46 46-80 34-24-8-28-26-16-34 10-6 22 2 36-4 16-8 14-30-4-40-12-8-14-24-14-40V18Z" fill="#e88b7a"/><path d="M118 82c20 12 26 34 18 56" stroke="#fff" stroke-opacity=".35" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M56 148c-14 0-24 6-30 16" stroke="#e88b7a" stroke-width="14" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-gut" viewBox="0 0 200 200"><path d="M40 170V50h120v120" stroke="#c9775f" stroke-width="26" fill="none" stroke-linejoin="round"/><path d="M40 170V50h120v120" stroke="#fff" stroke-opacity=".25" stroke-width="6" fill="none" stroke-dasharray="10 14"/><circle cx="160" cy="170" r="16" fill="#e8604c" stroke="#fff" stroke-width="4"/><path d="M70 80c20 10 40 10 60 0M70 110c20 10 40 10 60 0M70 140c20 10 40 10 60 0" stroke="#e7a58f" stroke-width="12" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-lungs" viewBox="0 0 200 200"><path d="M100 20v70M100 70l-20 18M100 70l20 18" stroke="#8aa3a8" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M84 66c-30 0-56 40-56 88 0 16 10 24 26 20l30-8c6-2 8-6 8-12V78c0-8-2-12-8-12Z" fill="#e89a92"/><path d="M116 66c30 0 56 40 56 88 0 16-10 24-26 20l-30-8c-6-2-8-6-8-12V78c0-8 2-12 8-12Z" fill="#e89a92"/><path d="M50 110c6-16 16-26 26-30M150 110c-6-16-16-26-26-30" stroke="#fff" stroke-opacity=".4" stroke-width="7" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-kidney" viewBox="0 0 200 200"><path d="M70 30c-34 0-50 34-46 72 4 40 30 64 56 56 16-6 16-22 10-36-6-14-6-26 6-36 14-12 10-56-26-56Z" fill="#b5524a"/><path d="M130 30c34 0 50 34 46 72-4 40-30 64-56 56-16-6-16-22-10-36 6-14 6-26-6-36-14-12-10-56 26-56Z" fill="#b5524a"/><path d="M90 104c8 20 12 40 10 70M110 104c-8 20-12 40-10 70" stroke="#e7c36a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M42 70c4-14 14-24 26-26M158 70c-4-14-14-24-26-26" stroke="#fff" stroke-opacity=".35" stroke-width="6" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 200 200"><path d="M100 36c-14-14-46-10-52 12-24 2-34 30-22 48-10 20 4 44 26 44 8 18 34 22 48 10 14 12 40 8 48-10 22 0 36-24 26-44 12-18 2-46-22-48-6-22-38-26-52-12Z" fill="#e7a7b4"/><path d="M100 36v114" stroke="#c97f8f" stroke-width="5"/><path d="M60 70c12 0 18 10 16 20M56 110c14-6 26 0 28 12M140 70c-12 0-18 10-16 20M144 110c-14-6-26 0-28 12" stroke="#c97f8f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M100 150v30" stroke="#c97f8f" stroke-width="14" stroke-linecap="round"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 200 200"><path d="M100 18C70 64 46 94 46 126a54 54 0 0 0 108 0c0-32-24-62-54-108Z" fill="#c63b3b"/><path d="M74 128c0 16 10 28 24 32" stroke="#fff" stroke-opacity=".45" stroke-width="8" fill="none" stroke-linecap="round"/><rect x="118" y="132" width="64" height="44" rx="10" fill="#0b5566"/><text x="150" y="161" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="20" font-weight="700" fill="#fff">mg/dL</text></symbol>
+    <symbol id="i-joint" viewBox="0 0 200 200"><rect x="80" y="10" width="40" height="80" rx="14" fill="#efe6d4"/><rect x="80" y="110" width="40" height="80" rx="14" fill="#efe6d4"/><ellipse cx="100" cy="88" rx="38" ry="16" fill="#efe6d4"/><ellipse cx="100" cy="112" rx="38" ry="16" fill="#efe6d4"/><ellipse cx="100" cy="100" rx="46" ry="26" fill="none" stroke="#e8604c" stroke-width="6" stroke-dasharray="6 8"/><path d="M60 100h80" stroke="#e8604c" stroke-width="4" opacity=".7"/></symbol>
+    <symbol id="i-bone" viewBox="0 0 200 200"><path d="M50 30a20 20 0 0 1 30 18l40 72a20 20 0 0 1 18 32 20 20 0 0 1-30-18L68 62a20 20 0 0 1-18-32Z" fill="#efe6d4" stroke="#cdbf9f" stroke-width="3"/><g fill="#cdbf9f"><circle cx="86" cy="86" r="5"/><circle cx="98" cy="102" r="7"/><circle cx="108" cy="88" r="4"/><circle cx="112" cy="114" r="5"/><circle cx="80" cy="70" r="4"/></g></symbol>
+    <symbol id="i-vessel" viewBox="0 0 200 200"><path d="M10 80h180v40H10z" fill="#5a6fb0"/><path d="M10 80h180" stroke="#fff" stroke-opacity=".35" stroke-width="5"/><ellipse cx="110" cy="100" rx="30" ry="16" fill="#8f1f2a"/><g fill="#d84a4a"><circle cx="40" cy="100" r="8"/><circle cx="62" cy="96" r="7"/><circle cx="160" cy="104" r="8"/></g><path d="M80 60c10-10 50-10 60 0M80 140c10 10 50 10 60 0" stroke="#e8604c" stroke-width="5" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-rx" viewBox="0 0 200 200"><rect x="40" y="24" width="120" height="156" rx="12" fill="#f2f8f9" stroke="#0b5566" stroke-width="6"/><rect x="74" y="14" width="52" height="24" rx="8" fill="#0b5566"/><path d="M62 76h76M62 104h76M62 132h48" stroke="#8aa3a8" stroke-width="8" stroke-linecap="round"/><circle cx="140" cy="146" r="20" fill="#e8604c"/><path d="M131 146l6 6 12-12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-uterus" viewBox="0 0 200 200"><path d="M70 60c0 30 6 56 20 70v40h20v-40c14-14 20-40 20-70Z" fill="#e7a7b4"/><path d="M70 66C54 50 40 54 30 70M130 66c16-16 30-12 40 4" stroke="#e7a7b4" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="26" cy="80" rx="14" ry="10" fill="#d48a9b"/><ellipse cx="174" cy="80" rx="14" ry="10" fill="#d48a9b"/><path d="M88 74c0 18 4 32 12 40" stroke="#fff" stroke-opacity=".4" stroke-width="6" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-cells" viewBox="0 0 200 200"><g fill="#d84a4a"><ellipse cx="62" cy="70" rx="34" ry="30"/><ellipse cx="138" cy="96" rx="34" ry="30"/><ellipse cx="78" cy="146" rx="34" ry="30"/></g><g fill="#a52f2f"><ellipse cx="62" cy="70" rx="14" ry="11"/><ellipse cx="138" cy="96" rx="14" ry="11"/><ellipse cx="78" cy="146" rx="14" ry="11"/></g><circle cx="150" cy="160" r="20" fill="#e6e1f5" stroke="#6b4fc6" stroke-width="4"/><circle cx="150" cy="160" r="8" fill="#6b4fc6"/></symbol>
+  </defs>
+</svg>
+
+<script>
+{
+const Q = [
+ {cat:'접두사',big:'tachycardia',q:'다음 용어의 뜻으로 옳은 것은?',opts:['빈맥','서맥','부정맥','심장비대'],ko:'빈맥',parts:[['tachy-','빠른','p'],['card','심장','r'],['-ia','상태','s']],ex:'성인 안정 시 맥박이 분당 100회를 넘는 상태입니다. 정상 성인 맥박은 분당 60~100회입니다.',img:'heart',cap:'심장과 심전도',subj:['성인간호학','기본간호학'],area:'생리적 통합유지',see:['bradycardia 서맥 (분당 60회 미만)','arrhythmia 부정맥','tachypnea 빈호흡'],tip:'맥박이 불규칙하면 30초×2가 아니라 1분 동안 세어야 합니다.'},
+ {cat:'접두사',big:'서맥',q:'"서맥"을 뜻하는 의학용어는?',opts:['bradycardia','tachycardia','cardiomegaly','bradypnea'],ko:'bradycardia',parts:[['brady-','느린','p'],['card','심장','r'],['-ia','상태','s']],ex:'성인 맥박이 분당 60회 미만인 상태입니다.',img:'heart',cap:'심장과 심전도',subj:['성인간호학','기본간호학'],area:'약물 및 비경구요법',see:['bradypnea 서호흡','tachycardia 빈맥','cardiomegaly 심장비대'],tip:'디곡신 투여 전에는 심첨맥박을 1분간 재고, 성인 기준 60회 미만이면 투약을 보류하고 보고합니다.'},
+ {cat:'접미사',big:'hepatomegaly',q:'다음 용어의 뜻으로 옳은 것은?',opts:['간비대','간염','간경화','간절제술'],ko:'간비대',parts:[['hepat','간','r'],['o','연결모음','c'],['-megaly','비대','s']],ex:'간이 정상보다 커진 상태입니다. 간염, 울혈성 심부전 등에서 나타날 수 있습니다.',img:'liver',cap:'간과 담낭',subj:['성인간호학','아동간호학'],area:'생리적 통합유지',see:['hepatitis 간염','splenomegaly 비장비대','cirrhosis 간경화'],tip:'간은 우상복부에 있습니다. 복부 사정은 시진→청진→타진→촉진 순서입니다.'},
+ {cat:'접미사',big:'gastrectomy',q:'다음 용어의 뜻으로 옳은 것은?',opts:['위절제술','위절개술','위루술','위내시경검사'],ko:'위절제술',parts:[['gastr','위','r'],['-ectomy','절제','s']],ex:'위의 일부 또는 전부를 잘라 내는 수술입니다.',img:'stomach',cap:'위',subj:['성인간호학'],area:'잠재적 위험요인 관리',see:['-otomy 절개 (gastrotomy 위절개술)','-ostomy 인공 개구 (gastrostomy 위루술)','-scopy 내시경검사'],tip:'위절제술 후 덤핑증후군 예방: 식사 중 물 마시지 않기, 저탄수화물·고단백 소량씩, 식후 잠시 눕기.'},
+ {cat:'접미사',big:'colostomy',q:'다음 용어의 뜻으로 옳은 것은?',opts:['결장루술(인공항문)','결장절제술','결장경검사','결장염'],ko:'결장루술',parts:[['col','결장','r'],['-ostomy','인공 개구(구멍)','s']],ex:'결장을 복벽 밖으로 꺼내 배설 통로(장루)를 만드는 수술입니다.',img:'gut',cap:'대장과 장루',subj:['성인간호학','기본간호학'],area:'기본간호',see:['ileostomy 회장루술','colectomy 결장절제술','colonoscopy 대장내시경'],tip:'정상 장루는 붉고 촉촉합니다. 창백하거나 검푸르게 변하면 혈류 장애이므로 즉시 보고합니다.'},
+ {cat:'접두사',big:'dyspnea',q:'다음 용어의 뜻으로 옳은 것은?',opts:['호흡곤란','무호흡','빈호흡','정상호흡'],ko:'호흡곤란',parts:[['dys-','어려운, 비정상','p'],['-pnea','호흡','s']],ex:'숨쉬기가 힘들고 불편한 상태입니다.',img:'lungs',cap:'폐와 기관지',subj:['성인간호학','기본간호학','아동간호학'],area:'생리적 통합유지',see:['apnea 무호흡','eupnea 정상호흡','orthopnea 좌위호흡 (누우면 숨이 참)'],tip:'호흡곤란 환자는 상체를 높인 좌위(파울러 체위)가 폐 확장에 도움이 됩니다.'},
+ {cat:'접미사',big:'hematuria',q:'다음 용어의 뜻으로 옳은 것은?',opts:['혈뇨','단백뇨','농뇨','당뇨'],ko:'혈뇨',parts:[['hemat','혈액','r'],['-uria','소변 상태','s']],ex:'소변에 혈액(적혈구)이 섞여 나오는 상태입니다.',img:'kidney',cap:'신장과 요관',subj:['성인간호학','아동간호학'],area:'생리적 통합유지',see:['proteinuria 단백뇨','pyuria 농뇨','glycosuria 당뇨'],tip:'급성 사구체신염 아동에게서 콜라색 소변(혈뇨)이 대표 증상으로 나옵니다.'},
+ {cat:'접두사',big:'24시간 소변량 400 mL 미만',q:'위 상태를 뜻하는 의학용어는?',opts:['oliguria','anuria','polyuria','nocturia'],ko:'oliguria (핍뇨)',parts:[['olig-','적은','p'],['-uria','소변 상태','s']],ex:'소변량이 비정상적으로 적은 상태입니다. 교과서 기준은 성인 24시간 400 mL 미만입니다.',img:'kidney',cap:'신장과 요관',subj:['성인간호학','기본간호학'],area:'생리적 통합유지',see:['anuria 무뇨 (24시간 100 mL 미만)','polyuria 다뇨','nocturia 야간뇨','dysuria 배뇨통'],tip:'섭취량·배설량(I&O) 기록과 시간당 소변량 관찰이 기본입니다.'},
+ {cat:'접두사',big:'hemiplegia',q:'다음 용어의 뜻으로 옳은 것은?',opts:['편마비','사지마비','하반신마비','단마비'],ko:'편마비',parts:[['hemi-','반쪽','p'],['-plegia','마비','s']],ex:'몸의 한쪽(오른쪽 또는 왼쪽)이 마비된 상태입니다. 뇌졸중에서 흔합니다.',img:'brain',cap:'뇌',subj:['성인간호학','기본간호학'],area:'생리적 통합유지',see:['quadriplegia 사지마비','paraplegia 하반신마비','monoplegia 단마비','hemiparesis 편측 부전마비'],tip:'뇌 병변 반대쪽 몸에 마비가 옵니다. 휠체어는 건강한 쪽에 두고 옮겨 앉힙니다.'},
+ {cat:'어근',big:'hypoglycemia',q:'다음 용어의 뜻으로 옳은 것은?',opts:['저혈당','고혈당','당뇨병','저나트륨혈증'],ko:'저혈당',parts:[['hypo-','낮은','p'],['glyc','당','r'],['-emia','혈액 상태','s']],ex:'혈당이 정상보다 낮은 상태입니다. 일반적으로 70 mg/dL 미만을 기준으로 합니다.',img:'drop',cap:'혈당',subj:['성인간호학','아동간호학'],area:'잠재적 위험요인 관리',see:['hyperglycemia 고혈당','glycosuria 당뇨','hyponatremia 저나트륨혈증'],tip:'의식이 있으면 15-15 규칙: 빨리 흡수되는 당 15 g을 먹이고 15분 뒤 혈당을 다시 잽니다.'},
+ {cat:'어근',big:'cyanosis',q:'다음 용어의 뜻으로 옳은 것은?',opts:['청색증','황달','홍반','창백'],ko:'청색증',parts:[['cyan','청색','r'],['-osis','상태','s']],ex:'혈중 산소가 부족해 피부와 점막이 푸르스름해지는 상태입니다.',img:'lungs',cap:'폐와 산소화',subj:['성인간호학','아동간호학','기본간호학'],area:'생리적 통합유지',see:['jaundice 황달','erythema 홍반','pallor 창백'],tip:'입술, 손톱 밑, 구강 점막에서 먼저 관찰하고 산소포화도를 함께 확인합니다.'},
+ {cat:'접미사',big:'arthritis',q:'다음 용어의 뜻으로 옳은 것은?',opts:['관절염','관절통','관절경검사','관절고정술'],ko:'관절염',parts:[['arthr','관절','r'],['-itis','염증','s']],ex:'관절에 생긴 염증입니다.',img:'joint',cap:'관절',subj:['성인간호학'],area:'생리적 통합유지',see:['arthralgia 관절통 (-algia 통증)','arthroscopy 관절경검사','arthrodesis 관절고정술'],tip:'류마티스 관절염은 아침 경직이 특징이고, 골관절염은 활동 후 통증이 심해집니다.'},
+ {cat:'어근',big:'osteoporosis',q:'다음 용어의 뜻으로 옳은 것은?',opts:['골다공증','골연화증','골수염','골관절염'],ko:'골다공증',parts:[['oste','뼈','r'],['o','연결모음','c'],['por','구멍','r'],['-osis','상태','s']],ex:'뼈의 양이 줄고 구멍이 많아져 쉽게 부러지는 상태입니다. 골밀도 T-점수 −2.5 이하가 진단 기준입니다.',img:'bone',cap:'뼈',subj:['성인간호학','모성간호학'],area:'건강증진 및 유지',see:['osteomalacia 골연화증','osteomyelitis 골수염','osteoarthritis 골관절염'],tip:'낙상 예방, 체중 부하 운동, 칼슘·비타민 D 섭취가 핵심 교육 내용입니다.'},
+ {cat:'어근',big:'thrombophlebitis',q:'다음 용어의 뜻으로 옳은 것은?',opts:['혈전성 정맥염','동맥경화증','색전증','정맥류'],ko:'혈전성 정맥염',parts:[['thromb','혈전','r'],['o','연결모음','c'],['phleb','정맥','r'],['-itis','염증','s']],ex:'정맥에 혈전이 생기면서 염증이 동반된 상태입니다.',img:'vessel',cap:'정맥과 혈전',subj:['성인간호학','모성간호학'],area:'잠재적 위험요인 관리',see:['embolism 색전증','varicose vein 정맥류','arteriosclerosis 동맥경화증'],tip:'혈전이 떨어져 색전이 될 수 있으므로 다리를 마사지하지 않습니다. 예방에는 조기 이상과 다리 운동이 중요합니다.'},
+ {cat:'약어',big:'NPO',q:'다음 약어의 뜻으로 옳은 것은?',opts:['금식','필요시','취침 전','즉시'],ko:'금식',parts:[['N','nil 없음','p'],['P','per ~로','c'],['O','os 입','r']],ex:'라틴어 nil per os의 약자로, 입으로 아무것도 먹지 않게 한다는 뜻입니다.',img:'rx',cap:'처방 약어',subj:['기본간호학','성인간호학'],area:'안전과 감염관리',see:['PO 경구','NG 비위관','stat 즉시'],tip:'금식 중에도 구강 간호는 계속합니다. 수술 전 금식 시작 시간을 정확히 안내합니다.'},
+ {cat:'약어',big:'PRN',q:'다음 약어의 뜻으로 옳은 것은?',opts:['필요시','매일','즉시','하루 두 번'],ko:'필요시',parts:[['p.r.n.','pro re nata','r']],ex:'라틴어 pro re nata의 약자로, 필요할 때 투여한다는 뜻입니다.',img:'rx',cap:'처방 약어',subj:['기본간호학'],area:'약물 및 비경구요법',see:['stat 즉시','qd 매일 (오독 위험으로 "매일"이라고 풀어 쓰도록 권고)','hs 취침 시'],tip:'PRN 약은 투여 이유와 효과를 함께 기록합니다(예: 통증 점수 투약 전·후).'},
+ {cat:'약어',big:'b.i.d.',q:'다음 약어의 뜻으로 옳은 것은?',opts:['하루 두 번','하루 한 번','하루 세 번','하루 네 번'],ko:'하루 두 번',parts:[['bis','두 번','p'],['in die','하루에','r']],ex:'라틴어 bis in die의 약자입니다.',img:'rx',cap:'처방 약어',subj:['기본간호학'],area:'약물 및 비경구요법',see:['t.i.d. 하루 세 번','q.i.d. 하루 네 번','q4h 4시간마다 (하루 6번)'],tip:'q.i.d.(하루 네 번)와 q6h(6시간마다)는 같지 않습니다. q.i.d.는 보통 깨어 있는 시간에 나눠 줍니다.'},
+ {cat:'어근',big:'hysterectomy',q:'다음 용어의 뜻으로 옳은 것은?',opts:['자궁절제술','난소절제술','유방절제술','제왕절개술'],ko:'자궁절제술',parts:[['hyster','자궁','r'],['-ectomy','절제','s']],ex:'자궁을 잘라 내는 수술입니다.',img:'uterus',cap:'자궁과 난소',subj:['모성간호학'],area:'생리적 통합유지',see:['oophorectomy 난소절제술','mastectomy 유방절제술','cesarean section 제왕절개'],tip:'자궁(hyster-, metr-), 난소(oophor-), 유방(mast-, mamm-) 어근을 함께 묶어 외우세요.'},
+ {cat:'접미사',big:'nephrolithiasis',q:'다음 용어의 뜻으로 옳은 것은?',opts:['신결석증','신우신염','신부전','신장비대'],ko:'신결석증',parts:[['nephr','신장','r'],['o','연결모음','c'],['lith','돌','r'],['-iasis','병적 상태','s']],ex:'신장에 결석(돌)이 생긴 상태입니다.',img:'kidney',cap:'신장과 요관',subj:['성인간호학'],area:'생리적 통합유지',see:['cholelithiasis 담석증','pyelonephritis 신우신염','renal failure 신부전'],tip:'수분 섭취를 늘리고, 소변을 거름망에 걸러 배출된 결석을 확인합니다.'},
+ {cat:'어근',big:'encephalitis',q:'다음 용어의 뜻으로 옳은 것은?',opts:['뇌염','수막염','뇌병증','수두증'],ko:'뇌염',parts:[['encephal','뇌','r'],['-itis','염증','s']],ex:'뇌 조직에 생긴 염증입니다.',img:'brain',cap:'뇌',subj:['성인간호학','아동간호학'],area:'생리적 통합유지',see:['meningitis 수막염','encephalopathy 뇌병증','hydrocephalus 수두증'],tip:'수막염의 대표 징후는 경부강직, 케르니그·브루진스키 징후입니다.'},
+ {cat:'어근',big:'erythrocyte',q:'다음 용어의 뜻으로 옳은 것은?',opts:['적혈구','백혈구','혈소판','림프구'],ko:'적혈구',parts:[['erythr','붉은','r'],['o','연결모음','c'],['-cyte','세포','s']],ex:'산소를 운반하는 붉은 혈액세포입니다.',img:'cells',cap:'혈액세포',subj:['성인간호학','아동간호학'],area:'생리적 통합유지',see:['leukocyte 백혈구 (leuk 흰)','thrombocyte 혈소판','lymphocyte 림프구'],tip:'색 어근: erythr 붉은, leuk 흰, cyan 청색, melan 검은, xanth 노란.'},
+ {cat:'어근',big:'pneumothorax',q:'다음 용어의 뜻으로 옳은 것은?',opts:['기흉','흉막염','혈흉','폐렴'],ko:'기흉',parts:[['pneum','공기, 폐','r'],['o','연결모음','c'],['thorax','흉곽','r']],ex:'흉막강에 공기가 차서 폐가 쭈그러든 상태입니다.',img:'lungs',cap:'폐와 흉막',subj:['성인간호학'],area:'잠재적 위험요인 관리',see:['hemothorax 혈흉','pneumonia 폐렴','pleurisy 흉막염'],tip:'흉관 배액 중에는 밀봉병 물의 파동(호흡에 따라 오르내림)과 지속적인 기포 여부를 관찰합니다.'},
+ {cat:'접미사',big:'dysphagia',q:'다음 용어의 뜻으로 옳은 것은?',opts:['연하곤란','언어장애','소화불량','실어증'],ko:'연하곤란 (삼킴 곤란)',parts:[['dys-','어려운','p'],['phag','먹다, 삼키다','r'],['-ia','상태','s']],ex:'음식을 삼키기 어려운 상태입니다.',img:'stomach',cap:'식도와 위',subj:['성인간호학','기본간호학'],area:'잠재적 위험요인 관리',see:['dysphasia 언어장애 (phas 말하다)','aphasia 실어증','dyspepsia 소화불량'],tip:'뇌졸중 환자 식사 시 상체를 세우고 턱을 당기게 하며, 점도를 조절한 음식을 줍니다. 철자 하나(g/s) 차이에 주의하세요.'},
+ {cat:'어근',big:'hyperkalemia',q:'다음 용어의 뜻으로 옳은 것은?',opts:['고칼륨혈증','고나트륨혈증','고칼슘혈증','저칼륨혈증'],ko:'고칼륨혈증',parts:[['hyper-','높은','p'],['kal','칼륨','r'],['-emia','혈액 상태','s']],ex:'혈중 칼륨이 정상보다 높은 상태입니다. 보통 5.0 mEq/L 초과를 기준으로 합니다.',img:'heart',cap:'심장과 심전도',subj:['성인간호학'],area:'약물 및 비경구요법',see:['hypernatremia 고나트륨혈증 (natr 나트륨)','hypercalcemia 고칼슘혈증 (calc 칼슘)','hypokalemia 저칼륨혈증'],tip:'심전도에서 뾰족한 T파가 나타나고 부정맥 위험이 큽니다. 염화칼륨(KCl)은 절대 정맥에 바로 밀어 넣지 않고 희석해 천천히 주입합니다.'}
+];
+Q.forEach((q,i)=>{q.id=i;q.ans=q.opts[0]});
+
+const CHEAT=[['a-, an-','없음','apnea 무호흡','p'],['brady-','느린','bradycardia 서맥','p'],['tachy-','빠른','tachypnea 빈호흡','p'],['dys-','어려운, 비정상','dysuria 배뇨통','p'],['hemi-','반쪽','hemiplegia 편마비','p'],['hyper- / hypo-','높은 / 낮은','hypertension 고혈압','p'],['olig- / poly-','적은 / 많은','polyuria 다뇨','p'],['card','심장','cardiology 심장학','r'],['hepat','간','hepatitis 간염','r'],['nephr, ren','신장','renal 신장의','r'],['gastr','위','gastritis 위염','r'],['oste','뼈','osteoma 골종','r'],['-ectomy','절제','appendectomy 충수절제술','s'],['-otomy','절개','tracheotomy 기관절개술','s'],['-ostomy','인공 개구','tracheostomy 기관창냄술','s'],['-itis','염증','appendicitis 충수염','s'],['-emia','혈액 상태','anemia 빈혈','s'],['-algia','통증','neuralgia 신경통','s'],['-megaly','비대','cardiomegaly 심장비대','s'],['-scopy','내시경 검사','gastroscopy 위내시경','s']];
+
+const $=id=>document.getElementById(id);
+const CATS=['전체','접두사','어근','접미사','약어'];
+let S={order:Q.map(q=>q.id),cat:'전체',cur:0,ans:{},shuf:{}};
+try{const s=JSON.parse(localStorage.getItem('medterm')||'null');if(s&&s.order&&s.order.length===Q.length)S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem('medterm',JSON.stringify(S))}catch(e){}};
+const rnd=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+Q.forEach(q=>{if(!S.shuf[q.id])S.shuf[q.id]=rnd([0,1,2,3])});
+let wrongOnly=false;
+const list=()=>S.order.filter(id=>(S.cat==='전체'||Q[id].cat===S.cat)&&(!wrongOnly||S.ans[id]!==undefined&&Q[id].opts[S.ans[id]]!==Q[id].ans));
+
+function renderFilters(){
+  $('filters').innerHTML=CATS.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${!wrongOnly&&S.cat===c}">${c} ${c==='전체'?Q.length:Q.filter(q=>q.cat===c).length}</button>`).join('')+
+  `<button class="chip" id="wrong" aria-pressed="${wrongOnly}">오답만</button>`+
+  `<span class="score">맞힌 문제 <b>${Object.keys(S.ans).filter(id=>Q[id].opts[S.ans[id]]===Q[id].ans).length}</b> / 푼 문제 ${Object.keys(S.ans).length}</span>`;
+}
+function illHTML(q,done){
+  if(!done) return `<div class="fig"><svg viewBox="0 0 200 200"><rect x="30" y="30" width="140" height="140" rx="24" fill="var(--soft)" stroke="var(--line)" stroke-width="3" stroke-dasharray="8 8"/><text x="100" y="118" text-anchor="middle" font-family="Space Grotesk" font-size="56" font-weight="700" fill="var(--muted)">?</text></svg></div><p>답을 고르면 관련 그림이 나옵니다</p>`;
+  return `<div class="fig"><svg viewBox="0 0 200 200" role="img" aria-label="${q.cap}"><use href="#i-${q.img}"/></svg></div><p>${q.cap}</p>`;
+}
+function render(){
+  renderFilters();
+  const L=list();
+  if(!L.length){$('quiz').innerHTML=`<p class="term" style="font-size:28px">${wrongOnly?'틀린 문제가 없어요':'문제가 없습니다'}</p><p class="qtext">${wrongOnly?'다른 유형을 고르거나 전체 문제로 돌아가세요.':''}</p><div class="nav"><button class="btn" id="all">전체 문제 보기</button></div>`;$('ill').innerHTML=illHTML(null,false);renderDots(L);return}
+  if(S.cur>=L.length)S.cur=L.length-1;if(S.cur<0)S.cur=0;
+  const q=Q[L[S.cur]],pick=S.ans[q.id],done=pick!==undefined,correct=done&&q.opts[pick]===q.ans;
+  const opts=S.shuf[q.id].map((oi,k)=>{let c='';if(done){if(q.opts[oi]===q.ans)c='ok';else if(oi===pick)c='bad'}return `<button class="opt ${c}" data-o="${oi}" ${done?'disabled':''}><span class="n">${k+1}</span><span>${q.opts[oi]}</span></button>`}).join('');
+  let rev='';
+  if(done){
+    rev=`<div class="reveal"><p class="verdict ${correct?'ok':'bad'}">${correct?'정답입니다':'아쉬워요. 정답은 "'+q.ans+'"'}</p>
+    <div class="parts">${q.parts.map(p=>`<div class="part ${p[2]}"><b>${p[0]}</b><span>${p[1]}</span></div>`).join('')}</div>
+    <p><b>${q.big} = ${q.ko}</b></p><p>${q.ex}</p>
+    <h3>국시 연결</h3><div class="exam">${q.subj.map(s=>`<span class="tag">${s}</span>`).join('')}<span class="tag">직무영역: ${q.area}</span></div>
+    <h3>함께 알아두기</h3><ul>${q.see.map(s=>`<li>${s}</li>`).join('')}</ul>
+    <h3>간호 포인트</h3><p>${q.tip}</p></div>`;
+  }
+  $('quiz').innerHTML=`<div class="qhead"><span>문제 ${S.cur+1} / ${L.length}</span><span class="tag">${q.cat}</span></div>
+  <p class="term">${q.big}</p><p class="qtext">${q.q}</p><div class="opts">${opts}</div>${rev}
+  <div class="nav"><button class="btn" id="prev" ${S.cur===0?'disabled':''}>이전</button><button class="btn" id="shuffle">문제 섞기</button><button class="btn" id="reset">처음부터</button><button class="btn primary" id="next" ${S.cur>=L.length-1?'disabled':''}>다음 문제</button></div>`;
+  $('ill').innerHTML=illHTML(q,done);
+  renderDots(L);
+}
+function renderDots(L){
+  $('dots').innerHTML=L.map((id,k)=>{const a=S.ans[id];const c=a===undefined?'':(Q[id].opts[a]===Q[id].ans?'ok':'bad');return `<button class="dot ${c} ${k===S.cur?'cur':''}" data-k="${k}" aria-label="문제 ${k+1}">${k+1}</button>`}).join('');
+}
+function choose(oi){const L=list();const q=Q[L[S.cur]];if(S.ans[q.id]!==undefined)return;S.ans[q.id]=oi;save();render()}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.o!==undefined)return choose(+t.dataset.o);
+  if(t.dataset.k!==undefined){S.cur=+t.dataset.k;save();return render()}
+  if(t.dataset.c){S.cat=t.dataset.c;wrongOnly=false;S.cur=0;save();return render()}
+  switch(t.id){
+    case 'wrong':wrongOnly=!wrongOnly;S.cat='전체';S.cur=0;break;
+    case 'prev':S.cur--;break;
+    case 'next':S.cur++;break;
+    case 'all':wrongOnly=false;S.cat='전체';S.cur=0;break;
+    case 'shuffle':S.order=rnd(S.order);S.cur=0;break;
+    case 'reset':S.ans={};S.cur=0;wrongOnly=false;Q.forEach(q=>S.shuf[q.id]=rnd([0,1,2,3]));break;
+    default:return;
+  }
+  save();render();
+  if(['prev','next','shuffle','reset'].includes(t.id))$('quiz').scrollIntoView({block:'nearest'});
+});
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea'))return;
+  const L=list();if(!L.length)return;
+  if(e.key>='1'&&e.key<='4'){const q=Q[L[S.cur]];choose(S.shuf[q.id][+e.key-1])}
+  else if(e.key==='ArrowRight'&&S.cur<L.length-1){S.cur++;save();render()}
+  else if(e.key==='ArrowLeft'&&S.cur>0){S.cur--;save();render()}
+});
+$('cheat').innerHTML=CHEAT.map(r=>`<tr><td class="w ${r[3]}">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+save();render();
+}
+</script>
+</body>
+</html>
