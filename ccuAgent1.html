@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>대학 업무용 AI 에이전트 도입 모델</title>
+<meta name="claude:search" content="충청대학교 AID 전환 사업의 대학 업무용 AI 에이전트 도입 모델을 소개하는 반응형 웹페이지. 적용 업무 8종, 4단계 확장 로드맵, 추진체계와 위험도별 안전장치, 기대효과와 성과지표 연계를 한눈에 보여 준다. 짙은 초록 바탕에 주황과 연두를 쓴 대학 브랜드 색상의 기관 소개 페이지.">
+<link rel="stylesheet" href="./ccuAgent1_files/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;--g:#003c34;--o:#f5961e;--lg:#68b145;--bg:light-dark(#ffffff,#0b1f1b);--sf:light-dark(#f3f7f4,#12302a);--ink:light-dark(#10201c,#e8f0ed);--mu:light-dark(#4b5f59,#a9bdb6);--ln:light-dark(#d9e4df,#24463f);--gt:light-dark(#003c34,#9fd27f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+h2{font-size:clamp(26px,3.6vw,38px);line-height:1.15;margin:0 0 10px;color:var(--gt)}
+.lead{color:var(--mu);max-width:70ch;margin:0 0 32px}
+section{padding:clamp(56px,8vw,96px) 0}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ln)}
+header .w{display:flex;align-items:center;gap:20px;min-height:72px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);flex:none}
+.brand span:first-child{background:#fff;border-radius:50%;padding:2px;display:grid}
+.brand img{height:52px;width:52px;display:block;border-radius:50%}
+.brand b{display:block;font-size:17px;line-height:1.2;color:var(--gt)}
+.brand small{display:block;font-size:13px;color:var(--mu)}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{flex:none;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--sf);color:var(--gt);outline:none}
+@media(max-width:900px){header{position:static}nav{margin-left:0;width:100%;padding-bottom:8px}}
+</style>
+<header><div class="w">
+<a class="brand" href="#top"><span><img alt="충청대학교 엠블럼" src="data:image/webp;base64,UklGRoI2AABXRUJQVlA4IHY2AABQkgCdASrAAMAAPh0MhEEhBdartAQAcS0AGj63j+I/CXtlrw+G/GD2Nq3/cv7P+g/ys+YH+j+0Dts7E8rPyr9c/yn+C/wX7I/Mz/Kf8r2Q/rf/H/np9CH8W/m/+W/vP9z/aX4qv2Z91/7iepP+jf4v/1/5v3h/9/+nfvg/Y/9l/9N8gH8+/yH/19bz2Mv8b/yP//7hH7k///2Zf+j+1Hwa/t3/8f9B8Bv7I//P2AP//7YX8A///FFfy3z8eCH0P8Tf3B9g/x75r+jf239Yv7p/vv8r8iv8J5Fun/9Z+W/uX/E/qh9R/rf69/3P/o/6P7/f1X+X/FD8jPav5Nfwn5a/AF+Gfxj+qf2H9dP7t/yv91yFGp/7j/G+oL6ofLf7V/bf8R/jf8L+13tNfw345/v/8kfX3/Jfk5/XfsA/i38y/u/9y/ZX/Bf/v7A/1/hF/Zv9//uP8l8AP8q/p3+c/tP7g/43////L8XP4n/Uf4v/N/+f/Mf//3ufm394/2P+J/yv/a/xf/0/AP+N/zb/Ff3D/L/83/C////ffdH/7vbh+2X/n9zr9bv/e6kNHovxZERDYTFtIVU/Hzr0tHhC7yepVt+lJbXjizqaw9B/Ic3bcW1kPRMIYMP/xVpDdv+CIxHx6uxTA40l4nSqWY+gcUvNTfGtYlsHS3Qu3j5lf8u2uo1Xt2/4LOxx2uxdaDKaHg6q8dMWQ41t0KYJj4W54y+m03vCnGZc+0p3hwhzivVxFY2vNKBZe1Zn2cKBNjGji1IzhFSuw4Ijv1ByRJ1mBcHwNzYdDETERgTXwvbh2so02PP2ewXcM0uJ1ehAYFqqqsU2urVA1aC/a52Wx6zv0+7jPWnoVpi3DlkYIc/uk+N7t8qUoqoE7ax4nGBFzCJKJUhz7NDtftagT9X7wsUOGIGol+KlI2zAMV6MWVWymcMQ+XaAZBUs2eX2lvhqhtEdxlSdYp6xeJwsHtDD/HrM6sZJEneMuBYw3KUBiesVJ02Wlvh4zDGy3ffiSi+xKSKXEiqdaEOarPnLC5AseDQ/SNYh6EUtzHMvcs/kyPBzbCxdC684CDi++7bnhuyAw7kndfZauJ2Hq3WY1nSJmAhqJYwCKRzjys/OvgiwCZ9zpTHw5gfJr5+iSmK/a+Ybb03WlMNutoQqcZpZIjQ4UXm8lcO/j7/UHFrVXajHX4VA0V16uz00C59AEPd7YGwUs0EIXJ/GWeDGmfpq1RUNe/FFz20mr1dDYwxDh1LAUt8GCUDcz8pnEQuIodmlOOTlgxHd0qaLRwtf4rsQrJS+1INnX9r5POh4it5uL3BNsT9YvCm4r2uuCQSoUk3kPMqznFlBbzCw0hLVilKo5aPIl0pbEHEJWCzLD9b8/uhB9wDSOof+5MydtywYT8soMs3dIYRRK/DKFZAJcr69ER0tJm7wg4bXY6SPB97cTzXVYmaQgYiLAPGyN3rGV1dsNi3A/Aa/6kJsYwRyxO8iyc/YPJMCQLkvLsnim2KeOLr2lMcW5N2t4SgT8og5vSGrVUVnzj+ZBps1ZQ11htNemzre9riGcHm+M7jrRPDst7zW7CAA/v+/uwBF2c3ae0TFdIgnYUQyiy+wMEbsRPy2fzeDttRFnyNvZkV5nyNRX6ECb9ridy9nhq6FkP2Wr3VVPPkTHi9LFtgUCyyyjdfZ2izXU8yyPOswXp3bXmi5YhtHI3ieMc21QKo8zs/wG0FhOaCTiEiyp1F9TVtY6OcFLesapqdo+vM3XWZd37GH2k9bstkatvPPXfmNq7AYPV2sxLrUw46UobxDxBqZd7ngOdD0iyC3S9CFmIU1WEeoFq80Rv+LemTSD9N4BlbEK3hvY8do6iAft2OYqPbeYtijK+awU+QiXvS2JeD2ARX6sOsHJPRrEsAWSjYrtcHrDsGiDep+YVbdoYyxqpJulSijCGDQH8ztf3cYdHaJ0bnGrhB4xlzXEwr5ourOQUYyL3OXH86+yKFU7ZXHYmRLR6bvx8Pj44mfKDv9/LIfq+rME+IZwW3b/XXm/ZTrStJf6PhHVRgHrxCX8qTf5o+bbska6SwKdW596ad/bE6ZgO8H8db0VMyldZN00Eq8VQ1Vus/9gB45LZ6bQHz6ZU76yEn7EHKfAr4bEr8gjWU9BwAllYopGwO68gotOgAELwdy7hNn8K/2EX1pZq5digNzg8CEes0xY/zBJCiXDsHEfygm0+2YMLgq4j4bB4hcidZwVX8aHn3t7hsZvdonJdvY2JFBdqDkKCctoIJ0O8EI1WTbX6CUEsQHJbzAFjH0w5fXqM5gz4qkqQl8zGmpMG5fxKQNuSyMXizXz2xRbQa5f8k4AdhhTIjsaPk0KiBDbSiA5pINtFHqWIAZeaSS4NSICjfAeorUtxsO9XOaQC3aWNhzG8IgT7N3TtAduA7gM/GoYqjjZfloCVINb8kyVOejn4MgbrBHG66BNOeRkd9r109ofNgyr+YGG//r/g3niRfcOdUdOihuPL5MEu3qjI12m4Qa77ETte39lQ5Pag0ldAGdd0MSv/v5wWHOAP2FRJSHJHE6S4FMWvkIonxr5PqqwlAzCaoOGdpGbt0755k9wKpA24+ByzQIU9qrZ2oEeTPYfD5v5YZCubUXDLvYxc+/rePrMT2XL8HngJWuK+gQYy6RI6xMj9qjMdewZgcyu5/Fl/qZ7Lfa0EYzRQyJCIiX9I3O+mJf/AZ5/9liJdkhTLkpNhpYYKw4KhhgoqUKzsXtevFBRQ9nfJvNpCwmcNmk6+bAjbU+ob+kTtc9hVwLr+HzNQ2v+ta0QcTY2s4s3xf2W0ht4zQeK2klZBPuASGqJg9ZyQQSKHG+pPIN/Se1/0vps3wVXhjm8EIgSqbxKIHXr6+ZJUP2lbHWij+8LzirAW/Fce9ZUUdAQPVTeH6/gjv3h0APK9jXyl7uwoVUzKNPulKNZvv8+uqwp5jip/N+I8fzQUyqsLdT1r7XQM4t/BfVzinXWyViaanvMceVC2LhsOWoPRMsHQ7aY7OV38AzGqHVxXeAQHvOy7MpKbgyhvQfy+aIc1vuMxWk4GSQI2K1nf0giTUPEjM6BFGSjNI5fi1sEhGkTP746VNQcgo0cGwnlJ8KL8ED7bXyqnk5QzHK2+OtuoIuSShhQM4ZrE7Y1fEOR0lqC+s0VHFlirD/gNdPeAOgolVOUL2IV52CzZFM1DusBBUkv4fdBYFRS599OwkuRNfyI1pqf5xtK/wWMUfCoyYPBmCYNH1s+/kZ+lRNC9HgaCXIz9ImLK1jbRB9oPKpLQKXs3MylPdt+yS5sT2MFhJtnQAUZV/wW4X9jsMkZjLwDMvTMTJoNLV8ndJSlYUzfxxgMIIIkZM0YMBVvVE/v/0PuaR5tsphYIAipzrdYMi+bfpcUZIP0pRkxcfGN1ziFU5D7EWiy8uIpNl4C26rBHnsRPV23UgRn28iRa/k8AT0zvxuVsG2fcHzQNvGVcLVvaxVun3PK7N33wVDJUHbRQwjyAui5E4c694QF7VrjlTxjGjhjDuZ+Lz6I1FEJPFX7e25IMplq+StAf0SiQdM+SPNrH63BWOi9X7QkWEZYe7q+54vjcQ6BlY0BVtDE11AgI3G5A4mUK6yN47qV087PzFxiZKqDF7fIJT9smF2l1raCwqy9jOuKPxQQkfgRDu+pxu5H7VcZYqIChfutrqDnAH9qSPCTFg8B/pfBDm2Yp9A6WITLGNCNZvszZ536bZGfH36wqRtSH7IID0FHTTw7VKNq+oKmJmGqupg9uT1iPLssH9W69LwMJbWOla2uFTE6TbKXkULA7Z3jttwTaFTL4ptB09dXCf6WwyGOCCSuu/9HxkzofiTUWCjQ0Z3Nz0OYdw9hWmvxn1A9joTPv/ZVhe/Ty3BY61VkgpUVPStZjzKi6GGiyJUztl+AoodYT/79CNeiQy+WtwNZpa6OcetTMMn3yiwbZ6WFGlCA5CTmsyf6SCXhwwBgCcbNnbuaf0Tu7BLwumYtwQXapMgoYfKgZ4T7tLfY/JbRjf1XZlB+wW7mouzeLm6iZwVhtXiDYJafeetfv8fCGdV2NOso+5JI3FUawXBxMWubWUnV7/I2VYuVA6Zlutk+Ekn1Qdk8gnI3ZeUDyXzZetcBR/jna0ZmnZK6qgb/zFMIdZv7GhiS9J76lIN6pjtmP+PtEEYYBN79YgHS5+MRUV1mk9fxGHVYwvpDUd1aP+PLRllWy+ZszAos03oETcUbTooIc6pDavaODXFXxc8S3CjvtHGKNtrUpqpoP/9hLCYPGSKCW43/VQV2S9SBPurBNowYG8eX6Dl92Af3LD20Q1ty3Lo1IfofTpr5Cd4+ExwTJGBMschBbbQzCnQ74ogOSDIFFNn/i/kFR2Dfg66tHZ1gGaXGS4lsMXfqbJQ6Wmq5PfXfPWfRYpptt5mZhhNQvqxIey2TKd7KJDFFpUrz97buv1uZz6QZnYLc0qU1H+mJfAFBVWj1kXwaMab/2CLy8UavVq81GM765s8TgeuuOtV3A2Rnj5XOKWvmrcbcNeVlUKvxfu8HTvcfM6vDRoNKV+S8j9iU4H7IrSAhhuD5kAFrcRIRKBuuLllESvVoSPA2HiicMnL2ZP/+XYCNzWK5KNUFWc6PQ+dXSXjKHSseMogg308wzp/IMTWcuQr3IoJwaEYZCdNeLTOubs8ATovf+U+/UcBIAu6JIL4U7fN2xknf+heo/Brn4DS4houwYLloUfZswo5/GupqhF0H6E2yutwESnP7enXfok62ky9wYclTWbrmGZXbjQRYgiWR31H7SqsjIJelBGvLlBGoXUdxxJm5JR4vURREaSrFW6hi7R1xmohjqJnqmrZUVeW7Y22T7dRxxDuGD68/CyeCnubKciFJMw/jORv34wOvP5vVxH6PoieADlH6Xlj7te6wIzEtBqnEKDKBr9A9VQNEZxqBc0udxPunOeRAObt2NsROrlzs2Q++lo0OmDLwPDel6GaG6viJpS4DYQBRYNFya8knCEQUdrdaZVGg/YnqrNC1JRd/Dhkai+O3baBfSJCZ8jAIHXqffRbpE2vG+J+KYzPdttzNMjaijnFa4L+wY42hRQJwsxwu2r8LALjhwYQQmdAlNFwO/q62uctryOnP58bZuJ2l9lbwtKWgBu/6CyWMhzAon1YfTsLMmhgeOjyH+A6YFN/HbvEZsXrvT3lxgJk1olBxAglK1SUAGwt4ZnVqsmOPUcylTCzwL2EgP9igAOhA4U/M8iPY3FbOSW08FlszhuDqd/9PQeWq48XO9OEcv/0bmzc6dVpa7i7s98JyxUQNCwxwU1WfvMvkCA0CuVDv0YrY34OPePRqHjl6DPi4it/gWa5T6Dhc7f0EVEcyu0o3BEv5HjcnvSLWGhj3f5FXgMBr7zHeINfn++i71KzWdcCpj5cf62A1Bl++NMY1vBQhJOqef/0/eU6BuVBcp0YjhZGs69Ka+pMKrnlXReVlt48LXZj4GJAd3eWbblXfXg19r+Fa+LTieg/jgH4twfVvayHACkNMgeU8E9Sl17I889/5WV7txYVeOPopeliry77fMf0CGzaQFPWMYTGMcpqH0THbWw6gCzFXB2qAEREgJHMG47cUqAIPhg07xxB5UfVmsnEjRqGMU/l+KAp1mYTJc4n9M56mW8/bZTSrNuTTfXaiF1j/1Zdh4r6jIlukZjA7k1IursI8cZumEno/g5GLq7E8wtpoidBfCM5LVY8v7nYrRGYOemgFvsIqHTerO0P7V9nH4IV0lQHerFyy/vsczY9iqgmAe0vs9O5YrDSfydDjJ4siGAvF4SA/QMIFuyUGg+DggnPNIoDiz5nTHvcrA0d64hzOr8lyNa9sBXbnqfQq6xYSeMqbascL9ifn0iXxckyawdghWmMec7xodt5A189QvaJeVkhbLVmQBTYMTP/8R+nqW68QAYqCdHPc+l7ye7h06EZNlnymZ58LKfB50RjQZ5z6sTOIOQ0YuO2QGPjq/aHVhh675KvdfAEdaGD8STX5G9XbvDJ+low1nnrXaKZBH+TUPfKVJWdv+CEDxF5J2mfbL1tL21ZjIMnhQ7QqGXxdyydO3YUhajKx6kDDosb9zNKU5va0tzFB8kMmfwbZuJpvhAAVujAq7Q7NEeCbKRA8nreWmTXS5Qc2DGEE/sWUonyNC2p2XcW+PxJl+ojs7AbkTa9ZRCXILcO585vbbS/Ntv8NAb7dll+RMzP4y/Z91zYYaz5aWn7p5Q4N8y9e6Or6pgs75R961/c6CgGUYoYcbFoYiU+PdBhSJ/AnNiiG1ttv0TNm1l/gQ/8yvryqM/oQZ3KlEMKgqLgDVoLFW3NyviLJ5eLmSxMSbm0URJdv/9aTc85LCNZdk4Dw2zJ99zKG6Ie0n03DwfKugJ87NCNJ9spg7knHZlNxgrjGpgXxN3KB/OfnZGv7D7r0wDo7Y1s5t1h+zbGJKPYZSJua0cao4KyF5VYlClt7JcV6q87s6GmmwKJwUIVBpq/ay51uk5/8aEwx0rs2dCyfo3A9datWZBO79RcSyIkUV0HYRy4/hWPXiDbVlsolAk4sdppeIYXgjursxxWfYf3EzqFDhjII5WzEQbNez+d8kdcQmXIR3ywopEcqUQ9+IwJfuXNKLOiuf/bI3xG3gJCPhD8gkMNL/2OHCiXxGxjwyf31VZt9YF/O7E1pnfwLrNPMJHxP0hT/82y0R042qjh1FSwLNw6Y7qOVM8G29/dYULjKenJJ24CSpbl2eqqNgmsE9wtSiQT+7ytOqhgafB2qb8r2Yz0pTa9TESYlI0HJv1V7ZTFnqfJSMAOkAdy7vbv0pX1MsyMtZRfrRLpULQcDr13GT25Wd24HeZexe37CbyeTtqYdUsKKMxCMekFwDDmUFGqx7SuJJyXQ7736u46y5B2apYkfxjGoMwBN3PJmwBu17WqiGBNbFgTfjqouhQgjtkgjUnyYaKRiRGMwU+VxFN41ysjJTdQwnp9aQgchbXKICpabnpErtXxuUrEduRoPkkicq7pVq2O+dSnezgbs2CcrZy45ssRWDTyTMGV9s6rwX7Rk/6tbnfDjFqmy/79i2PtD/PT+g/WHAnYsCmFdRoJmblzCKN/kV/NkFtbIFxS1Ax6HVm1cDC3noAbbyARyEW759ktPzTsraOHu4IlPt7iM5paf96jJzNZJqkVf29MaP/+k6jE2vdymFzQNYb0B61WVCAaHx4RQerV9gnWG4qA03MJ3KuVIUIA15fCJ/9H/fTCey/Wc19FMrsz/dIMZQSO1tX3Rvm/olA0JcT3GEDjgwAYxbjOKBqnXbWkcY48B4QamTFwnAu4Mo2lhuoHVE28z6O4PXUSzDx/D0MhZu/9xeD7+24hHengj5Yf7JujVGqf/Pin0ZdvVeCuHzjZvUzn6VEcpeajzvUedp3GinIgYPXz+4kNAW0RfJ/56mW6tfsRBn5lvyxkULNyB272mq+icSSYaQGKF0x1Vuu5yU5ExqIcc7BPC19ObfuO6RLHoymlaKrQePMpZnPg6aESWBaFYKIEFWJazFybccwO4FJZopc0ZbgVQCsM74IRc6/4/hK/7n78gfZ7MdkPuSSwBzD+YrxVzGQAADeR38ED+Kk66CGd4t13eqnZFUmBWrz4rhhMpQSTWOfEmuL+XoKbWB2FkgssEy+VjZXOFCeV+rnWehDu6LrSrpZ4MfOzscR2oy9M5lzD5oeb9UnNTMaRwlD+lXCRsZSlDKEp9usXbXKjY2bs6089ZdTGBVd5GLwgyzvHNp/ja2YHEusMnYC1HE078VxW59PJpMkE0A+3J2CVoXYWDXrL7jGoCgD1N5RCLCRrxMV3YN/HiMtT7vbycysih1s1Ir0DXAWmKtH3+W/SWb/cb99Em3ArtbmZ5Jxj3bg9tClWjLblKffYmD3iiu/6liwn1hyPOvPQqHE7ZLAJCUZ099H0864K/MWhOzwHz/kcBLNvk6lftrpvgv4iiZ9+WXbJ86oa4K6fadeEWdCECKKKXbCQM2xnNZmp0M8i3f6qeLFVqNBLo0QsqX5x/e95ZTuUdTl81IQDiYhlPxDAYivG9j8hTK6VHqSV/ZAAKG8yG+U0ZaDiLaVHOY6ivGWh4LLCaveOQ+mWtifq8n3NW0FjnjiJr/D/wYdSnoEKsW4sCQIKWYNCWRAk05kCbsvVQkv/aT5gMQFW4ZAEsKa4P/7KaXt9fR6pbu+vxS4u5iGiJ2SLiRjAoTlcxAi7wAT4vBOiDMwLXF0SXg6YuYVPnFj1V2wQHvQhFstVwjFQCuUsfeh1izGhRn01MIC96AMy6HWJy2tZCs5LPASLt9N3WgOLV8m5E7E4dxw3caK3gC6Cx84wR+gM79CJXznik/oAKOdQFZHN5DdEon00wpezomjnUb5451rM3xPoK8UltFAgPgILkoWjIkRsNC9ALolyQ7JiP63WeN3XA18/ZYozIZIndzF2KC8ONUwrNNLH40M5woEy9hFwmqE2XGInDLMuAloexMBzKvckA+0jdDcqsl8ITGEBDeLRtA2jX30S8u5ExSVA1dH3C2fBfgl7ftkCxnGihJixaDl4yrO8GyYO+OzHk+x/sxca+3x39hwdr2tzWXK+GohQ5fBPJLnanOxT0VX5njoDyU85vyGyMEflVRAx17oAgmfhSbVm41B4VSD5vMJ3gpfT9BFokFTWEQrHvQDQ1UkrHR6P09TDhtZCFSX6Y8D4k9n+V8gQwFg0+mSIacpTAp9of/kc9d/GhD3XmNgDfWVoTc7IfXxLm1ch6uClZVVJ/SSDDRK8nkBvz1QRjY2/QU2MbGT0mRFpcur/u0FONKURKTt4+4nkBv0EjPofnKYuTaBWtnaMyvWpdFr6sZsHnspk/kFZ8Ykw8Ct9t59oIkTpg9K4tlN12yFDVaTQtpjhMUR47BWNIouGEY/awu4tDwXt2ru+6slQDgYv/0R2a5NgmKZaji3yo8LwCJPFGFRoyDkQ3Cvc6Q6rQK3oGcIOKtWa/t3MTtUf8BH5avG7MjvOctUxCOUk3fKVe8o/rwAg1RO61dhjLTMrfJnDsJaSExLr/wc4kasgkl0h55WbQMDUSrGepXBdNyCRJj4/BOPM95GlejhfRAP3q+hXcd0Kh8Rc4jtjcl2xPf21U5ydjVfT5X8F8/Zsu3QITTAq2Ismr5KSFH0RhFHOrpczT5tvSQYizS2QQA2bqMrEFqWuLmC7H9HTJ6BomB2wJxkgwcj/jP83JHkHEaFmDUfhklgDRURqdrMTJN9Rjq6SfyN2wn2jKDVwiAALD3ldpGHpeiGip/s5kcLisuGt4yjGi5oB1wyzFSW67Uxrr7eiGObKjdbn6DcBqBtwGxSQIACw+TdzSNpYUdFWaZ/haxic513ncg3EcWHzuZ5hchg/jnqZiaY4IQ4melgxHvN5cVVI6AhqW8HhsuNkb2M0Br9QztABaagVcbKHRbFmeFp/hLJ2BGhKU3ATuw67VecuFrYjolVyOEJgFqeLZ+l8xsMJiJ0eN7ZY3+epbQm5LZ23gwvSXzYu+DTgp/2rRYdZd069Gbg+njk5e6WZGTmpxjtZTNjKNmEclJGk8kcYoOhUcb7Kbvw/lshxtaRuTgZw8hsL+EIs0MsTWCcbWOhBeA1edOyU1Kf2ZjUy43iO3O9k2lO4rJsxIGIggjG33eujsoWyIb51Z/m+79VrremBecOy5JgRjgKjKZTzWYYuSwi0GM9ZzC9+BlDAf4hPoPhJpI0HozwnhhrSOafx2FpUS/NmnyBjPtDAStXfkDw2/VkgAaIAfQudFc9NNC8sxlyImNxsyABUUgZq5omN5sQKTcu/W2PZWNe2Oj4bNUvbtPPMsUkJ4EAyDIupdPddfG5URRKOuSttP5cc5q8hAuQOTQw28fQhPsFl6N+B66Y1xCE2CXCGRxiYgSGRvQ9Mmn3LnydAKRxVSkcygLhX0LXOylZUhh2ZYnfhS11r1wkakjqHOCFpNGnf0wycLZscf0UqnaqBfZq3TJwRLE8aSqJQkp8DOqw6yzYrmnFwunIbAFyEXq5mtN895PWLz6IVKg3FHlsaulYcMiDmBn9qpJo14vXEqsd8ZtMYfO+8tXgD8N6hZBA2BIrQc2Z94jQrwgY4CaxmUU8Y8TiU5Ti7+YGU3eqcC1nE7i2UsYPW12paxwW2s/yLMh3PeWr+d14y6Urx+uIL4tm6shgmATjnJfFDFafUtWQ+rj7N3dTiEx2uhCrBo2JK4Oy0pr3zjH1bDfG7qgCpV3KK3dlvvem3prcj0mWMzwCCh7VagQxwpEJ10fzTlmGZDJQBplUJhFHyDcif3fuicD5/+QfXfmFxVK1sy1gNqOIZ/0A4pgErAyV/q3czdtAF49OcxBrYwY8zcbujzyiMzQp8WV/UTOzxV7yoGCm0r+Y5lM/s7DvRz0aqeHlURGxM6eFnooW/aRcSyWZyfpuwJLEOC3jTVVh6OOVAmyBhI7NnD4Yyanj2JBOoEOzQ7XaJq+8AqH516/Rj2SzlU2P630XTBtt00ub3zCGfy83NIrBof2BywzbVG+o3yrD9cqAOvQtEMGsR4yb3MJm4OQ//YVjCV59A+xk6HYl+mhMNdHrhSxS8LEe2lWGHsOAt2kwoXsMiVL4Ql9p8F+P5H8w/HdKDq/alj0oVMp6AyNnPTvVaoGFWUAUVYK6UEeQDaQ30d5ofH/SB/MXiE6rbrKcL6Z+hGPn0uQSZDhfeFcE7YB9LhYTqrrOJErDGm6V34NBxc3JN/5a4PDx6s7GQ80K8jVJiipsbWmaHlATDrzryGwyAsQq4PVp5LJCwNmb05q5jMMya1fRsSYp/UgzHJzcF0t5itnmuecIXnrp3XobOesnj8lcCZJsNl+Gti4NsIYf1mFCvWZf4cXqm14xeVZKNiaFXaTVdNgHUFNHeqld+9bD3LLU3s/TOjuCZlxx0Iv3zBBCOhamsi1nKPKKFQgWpP0NpZeLuZYeKAqv+nG/wmNEwFb5ounNyb+MamowM3HRe6LF+wPBdBR1DV2JqPG2VWJxOMkrhpQXnDBN+xT8UDmQlvS7Xu5XsloA1wfbQgzk/x4XBtfurZj611ldFs4Mz2chF2w5cB4Mcfx/JwnFuoF8Y+adZJc8mJ1bkI5l/flP8EMWsav4WkZ7Reckb70QfIy4MmcAfaImIs5ZWYWD8K6CgOfHvTMAFaXcYlYw6AOlWXNthXh6rUZ1guiv6Qfe/X+LX6E11B9IB9WifCtgSpPLLK9fxogsq/T/CjVXIaBnE2/lFiLmIEMz2s6WsjAZh+RBjMECN9S1PDj1leBPW+y5DegUozJ30/KUH497kQ6jgz80L1mCUAoFsLhXE7+a2ebfsgu7M6zGnJBPdlGUxNhXgTqL0VpChm5Ez5gbUusEF15S6tA/wxeZtgNw3lcNPn1Vc0CzqBXSz5uh8s9YcGieMOHUv/Eh+3IZ8RNk8nVURMCHE0u3nzSqVPeWeoVKMxGj5HDPYBdtb0XQeMuTa7Mj9jmx1lsdvoZj+Rpud4i5REAyzl8RX6goPiidxE32XiY4pBa4FXpHTR1TPJejpeaYos7EJoAg5sqWYvLW41nvro0Tl+ZVjyrvaxGYEZjbsDYYr5Q+Y9p1z0E0fYpZUOoNteLgXXmtPAjqm7Wn8FYZQPd8vh/EAwpk7+BuEes1KAB7chewSboo1EhR8PePgkrxPC5Kwz2MMEofDR+zNXHfBqlKBrF4ztQzENvgJYHhRcw3E/Ef0BQonX08+a7XlcwpNt9R9d3XNSbEiBHU5V4TWj8UA/NfKMyA2vBAgNecNoBTmcEAi+HYn+GHd6u/Ps4P+76BN+Kfg3Duspk57VtdRRPo74OpfqKT/gUTvalGp9XHVt0xS5v7SNdOHKBzwjTJiO9GnXG+xefmdfVt/abapLEQh5MgFQ8GZO/hbmqKdmuhghSNFBDQHPp4nxz9JX3wraRqPNhGVfM6/AA+WIFlykvsh/HgkmFrOi5oqHgRcSVy9s3T7PxeSSVEkdAM0kkrJF+V3AFdrCL22K3iY5T0lByzAObmjCO1C6QBrKmxyv9v0X9eLcQgKHswEbbb7i0f8yQh8CCYopPz7pXNTNup/Scz85OUXLH0INHKgvC1/wbaNplgh+dlOnWNHKMFtxyziBDovo1CKDaFM8PmEoYn+W/1DCGVhGawUHN51aZfJoJEUvprjRb2+cXRxW5u2uE3Hjkh2i606cMAm+kbttLmnYf+d+KPxSn5yKEJm7SN1KT8ttk9tlIgR+sfUxHXkjUZEOiUV2pUj5iSXW4kPCM0B1cjSZQZY1IaFQqRyZ9+5md0APHAku0fIFPT0yAAgtUprawxu/QBWcNIoz09vn1voXMPy0jR3oRqzWYE/vvMIOGCVqXfAc8sm2PCG29S2U5DsrQjdCTL8CHOM8eK90/IfMus9a6xSQgsV+WUz/UXGbM+I3Gis3MXQadEAalXp0TK0EItB3FEhbkLeTBujWKrgfwL0UO8BaWYPj2VDuheQyinh3twJwsFzxLJu8BhU1JxX0ZQWBHSsD24nIKA8S54goAgFo8zu/6Pt59qjLdKkiUt8QRniAkXuEK0WVWasF5W0z/N95eVw6IhLHvn+U4h9N2VGX2IX5vgQZw40y/nwgn5obdhOUhdLJxskEMtqLT7k/iNBcXac0Z0lF1ZaRVKnPtikyNOsCQX0pEtCuXQED7ODY52Fbi220pNbFlm0AlD1Z2fv0mdmB5r8QfQA1vI8a/m1VIEvwhyGGumCGxCoGe+P0enW0KdFg/pyFLrc/KGwFAuDYfKF5KaJo0TnFwMXjAwuvFJOxGcBNig5lMN6MPlZVKjn7nQ0KPJVMTBWr8DLxwdXaH0dG+6XcFQFpEcuMEnY/aWuDEd/65gpa+4Zg/xpI1imZmWkwmQ1jqTO7I8ZTtRkAS97tZT+p1nJ+ZU75OehJGuu0IPgH+WLUa4/yH6AHa/eE8Cbt+KomVRbppe63OG2Iq90lMaRT4cASmnFfdZ8OfgB8nKo9/yIqYuz2mW31buMLQD4U3S9Tqi7RMgiYsuripVDT37u5sQOmyX8EULym6YrodJU6p9mQeQQiVyFgEOwg4niGAZsrxSx6PpCDLXgphZU2tH9vsYXqwjlffVeLj7O6OSivCbhXIzhKVV3jxochfUEtwYYBpYSKwaTeFbaCas9G/kEdM0qhBoKRtLwExKRO3qOcmSbnRwe3oYX2vJ8DA5Azbg1cgEY4FSgVcJh2H9kIngVc3qo7i5vHhlmu5LjO0q9thc7GRNwTXJrNPGYQzFX8z04rTBZr3yrOwZa3mNk10iA630Ww4V/VEazufQX+7t9Ua+n04RlSAC9OysLR5MQ+vripuoh82wIYj3c4t+R6p7RgiyoklwUOKpJB5Vh2UCLm1ictMMAA+U5rRy20qpwaMYCE6yYsvEpNuq1kBsLK8Fc4VNaArEt7EkXwC2WcBbTZfv/ne7CypbQCR48BTEuoS4yDYpVq2DFPQni6k5lharAm3dv7xUdR4Up1Jp+IvywWCEsKiscMVicnsp5mX1A0rwH2WLXGsW7icXUIqPri4Yz8HwXVnqqkg/pKAJnSMH75Xht2TYJHXVb4iMkhVc3sk5128SrnDe0757iP32Ph3GSrZwdiXbzYzjxiBoNBIRjV+ShZ8114p9oPtsqHihINXVFeEJ8gwPD9xXqxmCz38jMV+KcjoMhDliq5H9E7zEF/01alrLek1Gspj3O2i6CnEwUN/s7zB/oK0mgGxLKzxh2cFChJiP1EY55/sYbkKVD2b1nZ+9OKalh4cMq8w2UodXYNGQUnH6r+JvYfKOhEMVwZBMDW8HyhzRGm64yQ3VGB/h3GAmZxEkO1FzM4kWOhgcfY9DxLPHkLxlY57dsKYGgDPcZS7PzYfjBgljNvb+fRyp3VtEzB44SzY8RIqrkb57zcgjq/CMSzQ52h34nEwcIf0Qr6xH04jCYcyj36aISijwE6mmB3Nd5O2VHtK5fsWfZ/v6t63Y+xqPP6UrLIV5ogBXUmJVO6VHjDgtjRIvgpgJL5cov71HO1mjhnGLduXJAP9PK4XsZsaQPwJU0O7SEhwZVY4K+5mCXAwOQLOjjNYcE2+g1q3GTYk5ajXfK0c6FnzfeGs/+DXbN62TLLU/gmHdyRXCd77beGah1AU/ZDlC/bEw3YhswoFiUm/OBD6M5WiFxQbS4k0DmsXkghWfqFan7i5D6Ejl+oOEOr+cfLDi2nGmtfeT7ltO2WA0LX0g2QeAoSljEoO7zQUsveK7xH3/U9lN9sn4qJxsQ0M8KW+dFeSZbuNzv32nCc1eKrczhRa51cYzxxpWu6skMtcImLxnaQuhfyaitD7nG/nMrq6Dm/MVbbXhPbh0RcpPZ91tJLNZpnDlxteDDEfPY79WNOzDrRfVZPr/LM+5yY+ji//r0Nwv3hcmhfUNixrRcEwZv5lYZcwMgotfbfPISRVYJuGYPpsBJjmw3qCz9KG5VHtSi59UU6TdLL0/DYJ1FQgk/nS4pmFExE+DvtWJujk7hXdrK1aWMTwCJ9b+niEi5W9RgreGSmZjvGzB9Zzjn1ZwwGAAqLucHexk0X+Wn3oo9C7Cr3j3XFkgXHBoQKQeKOIibVt2PuX3Z2JXuU19WAsNCJ++k8GusJ61hDWL8OldN0OPewSrCX340q1793zKnpqYcZ3ZYIfJEgCfixxV1YGMFQCoU4PThokHRtt7B3ieWy9q/TDS2pRprg09quFaI208Jm5XXJtD4yzExoZL+NS7E3TXJg/DFaNl1OnsHP6Ek1/bq+/mEsG+7u4zxUOvOwttQb3Tdlmsih3+B83IbEi42lxaf/eEcLFzV2c/0d9mgYapwk5As01Kv3lZZCUSwwfApIdf+1gQZPfxEWxoMccsREt3KKswXsY1S8XhZqmjAkmCtJoMh6YCO+flaMSl720BfOln/H6IgksGW1Cy0lulYuZy8BV5hjiTqlNxcGz8XSsNsh/M253Bnn9q0Iszhunlr1Coa+1Kija5GcpVOhvNZkQ4J4Vpe4PrRgBIZkAcnyUNzRnxVdXUzSpysZgnzhtc63DRUWdp6EjBlP8+JYcH6777ZBds3742YyggTLgFFeY90s6fHQf64JJtXeSkwFPpqHwE5MHksjqZUgk4SK3PGI7k8tqGTxWwHmNRCTCMXdhtsbD04aiqh4QuQjiwGfXR1L5vb1olco3FUpmqsBRk6eLt8x7BP00kgL6PqOfhotaOzBmvu+qQoQfu0ID5Rt9RZtHm+PuDBFQP40Fy0R2wnYetDDQxASCozG0cVT7gtIhZsiW/mnoG77NDpMnuPceWzQ+QaTMMUE5wCLDnK1vVSqfd3lARhVSUhDfpA/f5Mjt+WjTijSn+3eCAg7rMY0DcY19NjvfyOvR2vkGeDQq3xKyqx9rV1gUkLC9ndJRQhOyj3nj6uaQkcCJgqB1lUzISs+Hcz1M1sjvcJCtY5kJwj63GL1WRwyy/84K/Un2Z9T7/veME6Aw8dR4X7g/q/xGEInnrPivZo8FpAr3Ucz1Z9X3XCkrS/iA+D487vgajzkTKYgOE+0FsnwnFraVCJ8maMvzlOFnXsRxxMydzy4GVFVSHSJuLuZMKPWTgDopFIFAQQf8XXtIztPO/pY7obWKWA3Q76heD2LGCn/7/ONkzpUro/Wg9uO1HgdDninx03MeyY1E2nY20jIuNOv93DqS/4MHJCAnzP0m/VdAsw1CouSYSN/CzuNnb+C6HIdpdCgxrc7T+ZgNjXdZ8RnFvi5bmbbxa+rQx4GM3kMcsroLt1DkZK0OJAZmjpZbpdFtxcI3b6v3iM6iGKyBiVN7H3ge98BxgZ3xi9/1/S2gEX8w3u2M9dI5Vg2h67W2ImxAgviEt37lH9pQ29WYr18igAZAHPBHOJEZAjzNexKPZoftu3enEXexPbCR/H3RA3A57Wc1KW61NYt3VtZ2XctuIsqEQF0iHnhPNrldePYcrgANK9ZkHJWrQ2UIFccpOGlSx5Yye0XLGMaoOHi/cw0QR6WbZn/JRm8yj4nUffRI85B12Z6OcBjaW5ncGldZPhV6X3h6oY5beRrIrKk3QVGUNsQpKBtd4fheVL6vJQg+rstKzVmR28sXqWIA4QkjD9bzJoP++zPXvZuIg7bOXcDkHK4qmlhbobxMiMrOBNLjKTXSZcIa4g7wFvS2inwXRqm09/7vwErLdCwLcKtmpj+xfwwT3N9lNShC2lEsY4W7nXmNeFmhXK6fOAXsxh942Sdi8uTBPIOqT6e5+GRQgdMbWfAMkEpVCQrGkKzISuGyVw5W4vMjcJ0kx7oPlho7sem55u3L22pNmWykwsQvXp8RKynTcSIzqnIJxGgqLu8tgRDuuE1zSyo8fKX4rjrRxrIMjqfeZiGBtauqaneCrOdUpStUTs1b8F1VBTncfArfThR4mdtlv0KzArVUy0HIV2+hkLlOT7xJuVD2mTg5KJje+rDElRbOAGJr8Ouho/o1WmcqzxCKBQnsRT3Z1RmCjfXAzUckp0SUHn2qd5Q2K8CmQ09UC3wNJ1RSe+hUJYthVlMpvqR6GPzEcxhT9V/jbugG2y3g8VZwf8wLd6JpXhOgpbN8XryrSFCSFoXXnmd6ksoTcMKd54IA8s3ypOYDc906rQx4evhqTgOHnkURknpG+czsNxAB73dkGhDHQlAX/NfYHlI0gsUwqx2ic9jk5jqNETXxuKBRTsnl3kPFrwRlcbOFHRAFFGpoQDudR38qHS4OEzbqmjzN8iJS0EaouRlVFyJC8CFAqtnBnd/lJWWRO7GsrjM6FUdPB51W8Xi1I683HhTplpB8Sf7mW708GAK0wc7bz/S7hd8t26mL00d90cQy2ICSCng6p2v0MFHFqOg77Ogzo8Ia+jXApehHC+EsYxALiQvjWqhcx8ABHRdmacQrtJoWGjZTfQVy0Nb4AsAPQWwBLfEgDgBngVarbz0/+xyaIn19+aIhlvA8F6iMZc9UVDlQJzd3/HbwOE/fw5yq4jTLupm85alJcpbY0yL8mF33IGAIPk5McgjeEnLPRXYa8ZA9OjE/vMhDghV0PVX+Kph4I/q5RbWkslhReXfHRjBKJWURiUYBKm5UfOJ+5+Cct4gILuGOln7/I1gIkgh3NeMoQjf7Pvh/5boo88dvn4CqugUCmw0MvNOBln2q2TjHJLbyrtR56mcnV4oR2cFUnce0H4CGLZQ4REKpFHDUqcIp2JsbG4ZlbYc+W7E8gXZsykb/mpdSTGK5DLZugty6BtwkOdYZ50nkczU1yIyxD5AJM/gu/frKAkYDIXaB4E0il2p8ptJzAuCPtk8W1gV0LpwPeofuFDMuraOzw8bxabGpXzeDeQ8EF0W8RxDfvMHFkzdLyjjqsYsBz4m/UWUbytV5tLnr5rFC9FTeRF5KDRwARSMlzPNVivr6eww70fLNEPNV6p88LFTRVOu4f9k2OFux3tiuJ0qWSIkKprcJBmAUvUImTJwFIlVlvX/WEgmANHK8yWlFadaTs4Eo0fngDrQsKEnKXo21714BV65vuB7GGr+BRz/8bCogtdRM1cxFQVdB6MkHSA/uleXvhdAur1qdkBEfA8FjlRWTAxOQ0uqU9JrLt1H8yJp54Qou0Ongv4diPRRitk42b4hJzM6X723bp897Kv5kBjp4jOwK91B8sQ8Ky5sjVFv8iZQqz+876OjAEN0JpcQAwA0rowAVPs30gjZChrha/JmB5Xr4iVbrt2ZlDvvPZiPffBxvjRew3Iy66y7u9VjrbI88qXcdPC+f0oyR/pRVG9v1T8obMYBDXerZfS8RdMAK4B2969PjN+2PQfPYpH2Rt7KQAHGMG+4aZTFgIbzK1yWxp1PhU24ZtxuI6ocq9FDQobmSS93jveipfBjqaYBFb9bG8CX1TKmqt8Tnjm429/2GqnrtN6vlknqyJu3VjcsZFfccmPMh36JpsEC+PDiISMMsMqLGQHnl+S/6noPWRJpwXEM965iZLKHA+jvAIavdAikCpUrG+0GbgsNzog3E4pRQCu4MYLioLAC1/BAA3l5eXYAKRBBkXjWwKznqL3+0TxwwjGXI+v6vQdIep8s4Gt4kEV0FclhAnUSyaFoUyWlWpdHxlI2avVDsrIDoukLoHAJu3uVsBsJWyLduDSFNpW7+dKHvNr9R6XA+V3WoNltokU3sswP88yqx2TjXuWvOk8siPaQkEAN6g/Sbvdf4ZXF3+m48H6NK8iB+8MOu8yFRHwXy5g3gLS4Vd7DJwnI8anwx7amNLxtfC/YOF06YG4vj9nxCJJXVutzePRB8y7bZc83jCfuyphchH3d8q66wcMG/+CSSYqnSyTgRoQ2yPy10Z0bAXJEkMvi8UYoD3qqFObQRalYDYXJZl0QtVjwjW1UtuOAWMTuQbU0xb9pDY1X1LtrAu7o/wNMJfiYAhYf13pb34A6OROhDIenkRTez4wOiBWWpVIRkh86aYBQGEihk44DAUNAHnPpdM9R+f6I4vkBeX62yKF6kNCYxfOgKBdQsGAwxcUDJ1iU9dA2vKNBDkm2/D0d0lZnJXEgqV9K04PC8x2l4lomEb+u6YAZ5+OteRVdf65g1TtcV7VfqEThVGs3SJCwFtUl5mLC9+eJOk1V5h8OIAv5wAAAAAA"></span><span><b>충청대학교</b></span></a>
+<nav class="scroll" aria-label="페이지 목차"><a href="#principles">도입 원칙</a><a href="#agents">적용 업무</a><a href="#roadmap">확장 단계</a><a href="#governance">추진체계</a><a href="#effects">기대효과</a></nav>
+</div></header>
+<style>
+.hero{background:var(--g);color:#fff;padding:clamp(40px,6vw,80px) 0 0;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.k{color:var(--o);font-weight:700;margin:0 0 14px;font-size:15px}
+.hero h1{font-size:clamp(34px,5.2vw,52px);line-height:1.08;margin:0 0 20px;letter-spacing:-.02em}
+.hero p.d{font-size:17px;color:#d6e6e0;max-width:56ch;margin:0 0 28px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid #2c6157;margin-top:8px}
+.figs div{padding:18px 12px 22px 0}
+.figs b{display:block;font-size:clamp(28px,3.6vw,40px);line-height:1;color:#fff}
+.figs b i{font-style:normal;font-size:.5em;color:var(--o);margin-left:2px}
+.figs span{font-size:14px;color:#b9d2ca}
+.loop{width:100%;height:auto;display:block;max-width:560px;margin:0 auto}
+.band{height:14px;display:grid;grid-template-columns:repeat(12,1fr);margin-top:clamp(32px,5vw,64px)}
+@media(max-width:820px){.hero .w{grid-template-columns:minmax(0,1fr)}.loop{max-width:420px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="hero" id="top">
+<div class="w">
+<div>
+<p class="k">2027 AID 전환 중점 전문대학 지원사업 · 기획안</p>
+<h1>업무는 에이전트가 처리하고, 결정은 사람이 내립니다</h1>
+<p class="d">충청대학교는 반복적이고 여러 단계를 거치는 행정·교육지원 업무를 AI 에이전트에 맡기고, 교직원은 판단과 학생 지원에 집중하는 구조를 2개년에 걸쳐 단계적으로 만듭니다.</p>
+<div class="figs">
+<div><b>8<i>종</i></b><span>업무용 에이전트</span></div>
+<div><b>5<i>개</i></b><span>적용 영역</span></div>
+<div><b>4<i>단계</i></b><span>확장 로드맵</span></div>
+<div><b>2<i>개년</i></b><span>사업 기간</span></div>
+</div>
+</div>
+<svg class="loop" viewBox="0 0 520 480" role="img" aria-label="에이전트 작동 구조: 목표, 계획, 실행, 점검을 반복하며 학내 자료와 시스템을 도구로 사용">
+<circle cx="260" cy="240" r="150" fill="none" stroke="#2c6157" stroke-width="2"></circle>
+<circle cx="260" cy="240" r="150" fill="none" stroke="#f5961e" stroke-width="4" stroke-dasharray="70 166" stroke-linecap="round"></circle>
+<circle cx="260" cy="240" r="78" fill="#68b145"></circle>
+<text x="260" y="234" text-anchor="middle" fill="#fff" font-size="22" font-weight="800">AI 에이전트</text>
+<text x="260" y="260" text-anchor="middle" fill="#eaf6e2" font-size="14">스스로 반복 수행</text>
+<g font-size="17" font-weight="700" text-anchor="middle">
+<g><circle cx="260" cy="90" r="40" fill="#fff"></circle><text x="260" y="88" fill="#003c34">① 목표</text><text x="260" y="107" fill="#4b6b63" font-size="12" font-weight="500">업무 요청</text></g>
+<g><circle cx="410" cy="240" r="40" fill="#fff"></circle><text x="410" y="238" fill="#003c34">② 계획</text><text x="410" y="257" fill="#4b6b63" font-size="12" font-weight="500">단계 설계</text></g>
+<g><circle cx="260" cy="390" r="40" fill="#f5961e"></circle><text x="260" y="388" fill="#fff">③ 실행</text><text x="260" y="407" fill="#fff4e3" font-size="12" font-weight="500">도구 사용</text></g>
+<g><circle cx="110" cy="240" r="40" fill="#fff"></circle><text x="110" y="238" fill="#003c34">④ 점검</text><text x="110" y="257" fill="#4b6b63" font-size="12" font-weight="500">결과 검증</text></g>
+</g>
+<g font-size="13" fill="#d6e6e0">
+<rect x="372" y="352" width="132" height="30" rx="15" fill="#0f5246"></rect><text x="438" y="372" text-anchor="middle">학칙·규정 문서</text>
+<rect x="372" y="392" width="132" height="30" rx="15" fill="#0f5246"></rect><text x="438" y="412" text-anchor="middle">학사·LMS 연계</text>
+<rect x="16" y="352" width="132" height="30" rx="15" fill="#0f5246"></rect><text x="82" y="372" text-anchor="middle">성과지표 데이터</text>
+<rect x="16" y="392" width="132" height="30" rx="15" fill="#0f5246"></rect><text x="82" y="412" text-anchor="middle">사람의 최종 승인</text>
+</g>
+</svg>
+</div>
+<div class="band" aria-hidden="true"><i style="grid-column:span 6;background:#34615c"></i><i style="grid-column:span 4;background:#68b145"></i><i style="grid-column:span 2;background:#f5961e"></i></div>
+</div>
+
+<style>
+.pr{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
+.pr li{background:var(--sf);border-radius:14px;padding:22px 20px}
+.pr b{display:flex;align-items:center;gap:10px;font-size:18px;color:var(--gt);margin-bottom:8px}
+.pr b span{flex:none;width:30px;height:30px;border-radius:50%;background:var(--lg);color:#fff;display:grid;place-items:center;font-size:15px}
+.pr li:first-child{background:var(--g);color:#fff}.pr li:first-child b{color:#fff}.pr li:first-child b span{background:var(--o)}
+.pr p{margin:0;font-size:15px;color:inherit;opacity:.88}
+</style>
+<section id="principles"><div class="w">
+<h2>도입 원칙</h2>
+<p class="lead">에이전트는 초안을 쓰고 추천하는 데까지 맡고, 최종 결정은 사람이 내립니다.</p>
+<ol class="pr">
+<li><b><span>1</span>사람의 최종 결정</b><p>성적·장학·학적 변동·징계처럼 학생에게 불이익이 생길 수 있는 결정에는 에이전트를 쓰지 않습니다.</p></li>
+<li><b><span>2</span>근거 기반 응답</b><p>학칙·규정·공식 문서를 근거로 답하고 출처를 표시합니다.</p></li>
+<li><b><span>3</span>개인정보 최소 처리</b><p>학생 개인정보는 대학이 승인한 시스템 안에서만 처리합니다.</p></li>
+<li><b><span>4</span>작게 시작해 확장</b><p>위험이 낮은 업무와 시범 부서에서 시작해 성과를 확인한 뒤 넓힙니다.</p></li>
+<li><b><span>5</span>윤리 가이드라인 준수</b><p>대학 AI 활용 윤리 가이드라인(1-2-③)을 운영 기준으로 삼습니다.</p></li>
+</ol>
+</div></section>
+
+<style>
+#agents{background:var(--sf)}
+.flt{display:flex;gap:8px;margin:0 0 24px;padding-bottom:4px}
+.flt button{flex:none;font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--ln);background:var(--bg);color:var(--ink);cursor:pointer}
+.flt button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.flt button:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+.ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.ag article{background:var(--bg);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--ln)}
+.ag .ar{font-size:13px;font-weight:700;color:var(--o)}
+.ag h3{margin:0;font-size:20px;line-height:1.3;color:var(--gt)}
+.ag p{margin:0;font-size:15px;color:var(--mu);flex:1}
+.ag .ft{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;font-size:13px;border-top:1px solid var(--ln);padding-top:10px}
+.ag .ft span:last-child{background:light-dark(#eaf4e3,#1d3d22);color:var(--gt);padding:3px 10px;border-radius:10px;font-weight:600}
+.ag .hi{border-color:var(--o);box-shadow:inset 0 0 0 1px var(--o)}
+.note{font-size:13px;color:var(--mu);margin:18px 0 0}
+</style>
+<section id="agents"><div class="w">
+<h2>적용 업무: 5개 영역, 8종 에이전트</h2>
+<p class="lead">학생에 대한 판단이 들어가는 에이전트(주황 테두리)는 담당자 검토를 반드시 거칩니다. 오른쪽 아래 번호는 사업추진내용 총괄표의 연계 세부과제입니다.</p>
+<div class="flt scroll" role="group" aria-label="영역 선택" id="flt"><button type="button" aria-pressed="true" data-a="전체">전체</button><button type="button" aria-pressed="false" data-a="교육과정">교육과정</button><button type="button" aria-pressed="false" data-a="교수학습">교수학습</button><button type="button" aria-pressed="false" data-a="학습자 지원">학습자 지원</button><button type="button" aria-pressed="false" data-a="행정">행정</button><button type="button" aria-pressed="false" data-a="평생교육">평생교육</button></div>
+<div class="ag" id="ag"><article class=""><span class="ar">교육과정</span><h3>교육과정 PDCA 지원</h3><p>교과목 성과·만족도 데이터를 취합해 개선안 초안과 환류 보고서를 작성합니다.</p><div class="ft"><span>AID교육혁신지원실, 학과</span><span>2-3-②</span></div></article><article class=""><span class="ar">교수학습</span><h3>수업설계 도우미</h3><p>AI 활용 수업설계안과 평가 루브릭 초안을 만들고 교수학습지침서를 찾아 줍니다.</p><div class="ft"><span>교원</span><span>3-1-①</span></div></article><article class="hi"><span class="ar">학습자 지원</span><h3>학습진단·상담 지원</h3><p>학습 데이터의 위험 신호를 요약하고 상담 기록을 정리해 맞춤 프로그램을 추천합니다. 판단은 상담교수가 합니다.</p><div class="ft"><span>지도교수, 학생상담 부서</span><span>1-1-③ · 4-1-①</span></div></article><article class="hi"><span class="ar">학습자 지원</span><h3>진로·취업 설계</h3><p>역량과 희망 직무에 맞춰 교과·비교과·자격증 로드맵을 제안하고 채용정보를 연결합니다.</p><div class="ft"><span>재학생, 취업지원 부서</span><span>4-1-②</span></div></article><article class=""><span class="ar">행정</span><h3>학사 안내</h3><p>학칙·학사일정·규정을 근거로 24시간 질문에 답하고 담당 부서로 연결합니다.</p><div class="ft"><span>재학생, 교직원</span><span>1-1-②</span></div></article><article class=""><span class="ar">행정</span><h3>행정문서 작성·검토</h3><p>공문·계획서·결과보고서 초안을 쓰고 규정과 맞는지 점검합니다.</p><div class="ft"><span>직원</span><span>3-2-②</span></div></article><article class=""><span class="ar">행정</span><h3>사업성과관리</h3><p>성과지표 데이터를 취합하고 집행 현황을 점검하며 연차보고서 초안과 증빙 대조를 맡습니다.</p><div class="ft"><span>AID 사업 전담조직</span><span>1-2-①</span></div></article><article class=""><span class="ar">평생교육</span><h3>성인학습자 안내</h3><p>단기과정 안내와 수강신청을 돕고 온국민평생배움터 연계를 안내합니다.</p><div class="ft"><span>지역주민, 재직자</span><span>4-2-①②</span></div></article></div>
+<p class="note">에이전트 이름과 기능은 기획 단계의 예시이며, 시범 운영 후 확정합니다.</p>
+</div></section>
+
+<style>
+.rm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
+.rm>div{padding:0 18px 0 0;position:relative}
+.rm .bar{height:10px;margin-bottom:22px}
+.rm .yr{font-size:13px;font-weight:700;color:var(--o)}
+.rm h3{margin:4px 0 10px;font-size:21px;color:var(--gt);line-height:1.3}
+.rm p{margin:0 0 12px;font-size:15px}
+.rm dl{margin:0;font-size:14px;display:grid;gap:6px}
+.rm dt{font-weight:700;color:var(--mu);font-size:13px}.rm dd{margin:0 0 4px}
+.yrs{display:grid;grid-template-columns:1fr 1fr;margin-bottom:10px;font-size:14px;font-weight:700;color:var(--mu)}
+@media(max-width:820px){.rm{grid-template-columns:minmax(0,1fr);gap:28px}.rm>div{padding:0 0 0 22px}.rm .bar{position:absolute;left:0;top:0;bottom:0;width:8px;height:auto;margin:0}.yrs{display:none}}
+</style>
+<section id="roadmap"><div class="w">
+<h2>확장 단계: 기반 조성에서 대학 간 확산까지</h2>
+<p class="lead">1차년도에는 기반을 만들고 위험이 낮은 업무로 시범 운영하며, 2차년도에는 학내 시스템과 연계해 확산합니다. 단계마다 AID 사업추진위원회가 성과를 점검하고, 기준을 충족한 업무만 다음 단계로 넘깁니다.</p>
+<div class="yrs"><span>1차년도</span><span>2차년도</span></div>
+<div class="rm" id="rm"><div><div class="bar" style="background:#cbd7d5"></div><span class="yr">1차년도 Q1~Q2</span><h3>1단계 기반 조성</h3><p>생성형 AI 계정 보급, 윤리 가이드라인·개인정보 처리 기준 마련, 학칙·규정·학사안내 지식베이스 구축</p><dl><dt>확장 방법</dt><dd>지식 기반(학내 문서)</dd><dt>완료 기준</dt><dd>가이드라인 제정, 지식베이스 구축 완료</dd></dl></div><div><div class="bar" style="background:#96afac"></div><span class="yr">1차년도 Q3~Q4</span><h3>2단계 시범 도입</h3><p>학사 안내·행정문서·사업성과관리 3종을 시범 부서에서 운영</p><dl><dt>확장 방법</dt><dd>스킬(업무 매뉴얼) 작성</dd><dt>완료 기준</dt><dd>시범 업무 처리시간·만족도 측정</dd></dl></div><div><div class="bar" style="background:#68b145"></div><span class="yr">2차년도 Q1~Q2</span><h3>3단계 시스템 연계·확대</h3><p>학사·LMS·상담 시스템 연계, 학습진단·진로·수업설계 에이전트 도입</p><dl><dt>확장 방법</dt><dd>커넥터(시스템 연결), 메모리</dd><dt>완료 기준</dt><dd>연계 시스템 수, 교직원 이용률</dd></dl></div><div><div class="bar" style="background:#f5961e"></div><span class="yr">2차년도 Q3~Q4</span><h3>4단계 협업·자동화·확산</h3><p>작성–검증 분리형 멀티에이전트, 정기 보고 자동화, 우수사례 타 대학 공유</p><dl><dt>확장 방법</dt><dd>멀티에이전트, 예약 실행, 패키지 배포</dd><dt>완료 기준</dt><dd>자동화 업무 수, 공유 사례 건수</dd></dl></div></div>
+</div></section>
+
+<style>
+#governance{background:var(--g);color:#fff}
+#governance h2{color:#fff}#governance .lead{color:#c7dcd5}
+.gv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,48px)}
+.gv h3{font-size:18px;margin:0 0 14px;color:var(--o)}
+.role{display:grid;gap:10px}
+.role div{border-left:4px solid var(--lg);padding:4px 0 4px 14px}
+.role b{display:block;font-size:17px}.role span{font-size:15px;color:#c7dcd5}
+.risk{display:grid;gap:10px}
+.risk div{border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 14px}
+.risk b{font-size:18px;grid-row:span 2}
+.risk span{font-size:14px;opacity:.85}.risk strong{font-size:15px;font-weight:600}
+.gx{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;font-size:15px;color:#d6e6e0}
+.gx li{background:#0f5246;border-radius:10px;padding:14px 16px}.gx b{color:#fff}
+@media(max-width:820px){.gv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="governance"><div class="w">
+<h2>추진체계와 안전장치</h2>
+<p class="lead">AID교육혁신지원실이 총괄하고, 업무의 위험도에 따라 사람이 검토하는 수준을 나눕니다.</p>
+<div class="gv">
+<div><h3>추진 주체</h3><div class="role">
+<div><b>AID교육혁신지원실(교학처)</b><span>도입 기획, 적용 업무 발굴, 성과관리 총괄</span></div>
+<div><b>전산 담당 부서</b><span>학내 시스템 연계, 계정·접근권한 관리, 작업 기록 보관</span></div>
+<div><b>현업 부서</b><span>업무 매뉴얼(스킬) 제공, 결과물 검수, 개선 의견 제출</span></div>
+<div><b>AID 사업추진위원회</b><span>도입 업무 승인, 위험도 분류, 단계 전환 심의</span></div>
+</div></div>
+<div><h3>위험도별 운영 기준</h3><div class="risk">
+<div style="background:#68b145"><b>낮음</b><strong>에이전트가 처리하고 담당자가 수시 점검</strong><span>학사 안내, 문서 초안, 자료 검색</span></div>
+<div style="background:#f5961e;color:#2a1600"><b>중간</b><strong>담당자가 검토·승인한 뒤 활용</strong><span>데이터 분석, 프로그램 추천, 보고서 작성</span></div>
+<div style="background:#fff;color:#003c34"><b>높음</b><strong>결정에 사용 금지, 자료 정리만 허용</strong><span>성적·장학·학적·징계 관련 판단</span></div>
+</div></div>
+</div>
+<ul class="gx">
+<li><b>작업 기록</b> · 에이전트 작업 로그를 보관하고 분기마다 점검</li>
+<li><b>개인정보</b> · 비식별 데이터 우선, 승인된 시스템 안에서만 처리</li>
+<li><b>교직원 연수</b> · 에이전트 활용 연수를 교직원 AI 연수(핵심지표 ③)에 포함, 1인 6시간 이상</li>
+</ul>
+</div></section>
+
+<style>
+.ef{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0;border-top:2px solid var(--g)}
+.ef div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:20px 4px;border-bottom:1px solid var(--ln)}
+.ef h3{margin:0;font-size:19px;color:var(--gt)}
+.ef em{font-style:normal;font-weight:700;font-size:14px;color:var(--o);text-align:right;align-self:start;padding-top:3px}
+.ef p{margin:0;grid-column:1/-1;font-size:15px}
+.ef small{grid-column:1/-1;font-size:13px;color:var(--mu)}
+@media(min-width:760px){.ef div:nth-child(odd){padding-right:32px}}
+</style>
+<section id="effects"><div class="w">
+<h2>기대효과와 성과지표 연계</h2>
+<p class="lead">7개 측면의 효과를 기존 핵심·자율 성과지표와 연결해 측정합니다. 기준값은 도입 전에 측정합니다.</p>
+<div class="ef" id="ef"><div><h3>행정 효율</h3><em>자율지표 신설 검토</em><p>반복 문서·민원 처리시간 단축, 업무 품질 표준화</p><small>측정: 건당 처리시간(분), 민원 응답 시간</small></div><div><h3>교육의 질</h3><em>자율 Ⓒ</em><p>교육과정 PDCA 환류 주기 단축, 데이터 기반 개선</p><small>측정: 환류 보고서 작성 건수, 개선 반영 교과목 수</small></div><div><h3>학생 지원</h3><em>자율 Ⓑ</em><p>위험 학생 조기 발견, 24시간 학사 안내</p><small>측정: 학업 지속률, 상담 연계 건수</small></div><div><h3>교직원 역량</h3><em>핵심 ③</em><p>실제 업무에서 AI를 활용하는 역량 향상</p><small>측정: 교직원 AI 연수 참여율·만족도</small></div><div><h3>교수학습</h3><em>자율 Ⓐ</em><p>AI 활용 수업설계 확산</p><small>측정: AI 활용 교과목 운영 비율</small></div><div><h3>평생교육 접근성</h3><em>핵심 ④</em><p>성인학습자 안내·수강 지원 강화</p><small>측정: 재직자·지역주민 참여인원</small></div><div><h3>확산</h3><em>Ⅲ-3 성과 확산</em><p>에이전트 운영 모델의 대학 간 공유</p><small>측정: 공유 사례 건수</small></div></div>
+</div></section>
+
+<style>
+footer{background:var(--g);color:#c7dcd5;padding:40px 0 48px;font-size:14px;border-top:6px solid var(--o)}
+footer .w{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-start}
+footer b{color:#fff;font-size:17px;display:block;margin-bottom:4px}
+footer ul{margin:0;padding-left:18px;max-width:62ch}
+</style>
+<footer><div class="w">
+<div><b>충청대학교 AID교육혁신지원실</b>대학 업무용 AI 에이전트 도입 모델 · 기획안</div>
+<ul>
+<li>교육부, 2026학년도 AID 전환 중점 전문대학 지원사업 기본계획(안), 2026.2.</li>
+<li>교육부·한국연구재단, 2026년 사업계획서 작성 서식, 2026.3.</li>
+<li>2026년 자료 기준이며, 2027년 공고가 나오면 대조해 갱신합니다.</li>
+</ul>
+</div></footer>
+
+<script>
+{
+const A=[
+['교육과정','교육과정 PDCA 지원','교과목 성과·만족도 데이터를 취합해 개선안 초안과 환류 보고서를 작성합니다.','AID교육혁신지원실, 학과','2-3-②',0],
+['교수학습','수업설계 도우미','AI 활용 수업설계안과 평가 루브릭 초안을 만들고 교수학습지침서를 찾아 줍니다.','교원','3-1-①',0],
+['학습자 지원','학습진단·상담 지원','학습 데이터의 위험 신호를 요약하고 상담 기록을 정리해 맞춤 프로그램을 추천합니다. 판단은 상담교수가 합니다.','지도교수, 학생상담 부서','1-1-③ · 4-1-①',1],
+['학습자 지원','진로·취업 설계','역량과 희망 직무에 맞춰 교과·비교과·자격증 로드맵을 제안하고 채용정보를 연결합니다.','재학생, 취업지원 부서','4-1-②',1],
+['행정','학사 안내','학칙·학사일정·규정을 근거로 24시간 질문에 답하고 담당 부서로 연결합니다.','재학생, 교직원','1-1-②',0],
+['행정','행정문서 작성·검토','공문·계획서·결과보고서 초안을 쓰고 규정과 맞는지 점검합니다.','직원','3-2-②',0],
+['행정','사업성과관리','성과지표 데이터를 취합하고 집행 현황을 점검하며 연차보고서 초안과 증빙 대조를 맡습니다.','AID 사업 전담조직','1-2-①',0],
+['평생교육','성인학습자 안내','단기과정 안내와 수강신청을 돕고 온국민평생배움터 연계를 안내합니다.','지역주민, 재직자','4-2-①②',0]];
+const areas=['전체',...new Set(A.map(a=>a[0]))];
+const flt=document.getElementById('flt'),ag=document.getElementById('ag');
+let cur='전체';
+const draw=()=>{ag.innerHTML=A.filter(a=>cur==='전체'||a[0]===cur).map(a=>`<article class="${a[5]?'hi':''}"><span class="ar">${a[0]}</span><h3>${a[1]}</h3><p>${a[2]}</p><div class="ft"><span>${a[3]}</span><span>${a[4]}</span></div></article>`).join('');
+flt.innerHTML=areas.map(x=>`<button type="button" aria-pressed="${x===cur}" data-a="${x}">${x}</button>`).join('')};
+flt.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.a;draw();flt.querySelector(`[data-a="${cur}"]`).focus()}});
+draw();
+const R=[
+['1차년도 Q1~Q2','1단계 기반 조성','생성형 AI 계정 보급, 윤리 가이드라인·개인정보 처리 기준 마련, 학칙·규정·학사안내 지식베이스 구축','지식 기반(학내 문서)','가이드라인 제정, 지식베이스 구축 완료','#cbd7d5'],
+['1차년도 Q3~Q4','2단계 시범 도입','학사 안내·행정문서·사업성과관리 3종을 시범 부서에서 운영','스킬(업무 매뉴얼) 작성','시범 업무 처리시간·만족도 측정','#96afac'],
+['2차년도 Q1~Q2','3단계 시스템 연계·확대','학사·LMS·상담 시스템 연계, 학습진단·진로·수업설계 에이전트 도입','커넥터(시스템 연결), 메모리','연계 시스템 수, 교직원 이용률','#68b145'],
+['2차년도 Q3~Q4','4단계 협업·자동화·확산','작성–검증 분리형 멀티에이전트, 정기 보고 자동화, 우수사례 타 대학 공유','멀티에이전트, 예약 실행, 패키지 배포','자동화 업무 수, 공유 사례 건수','#f5961e']];
+document.getElementById('rm').innerHTML=R.map(r=>`<div><div class="bar" style="background:${r[5]}"></div><span class="yr">${r[0]}</span><h3>${r[1]}</h3><p>${r[2]}</p><dl><dt>확장 방법</dt><dd>${r[3]}</dd><dt>완료 기준</dt><dd>${r[4]}</dd></dl></div>`).join('');
+const E=[
+['행정 효율','반복 문서·민원 처리시간 단축, 업무 품질 표준화','건당 처리시간(분), 민원 응답 시간','자율지표 신설 검토'],
+['교육의 질','교육과정 PDCA 환류 주기 단축, 데이터 기반 개선','환류 보고서 작성 건수, 개선 반영 교과목 수','자율 Ⓒ'],
+['학생 지원','위험 학생 조기 발견, 24시간 학사 안내','학업 지속률, 상담 연계 건수','자율 Ⓑ'],
+['교직원 역량','실제 업무에서 AI를 활용하는 역량 향상','교직원 AI 연수 참여율·만족도','핵심 ③'],
+['교수학습','AI 활용 수업설계 확산','AI 활용 교과목 운영 비율','자율 Ⓐ'],
+['평생교육 접근성','성인학습자 안내·수강 지원 강화','재직자·지역주민 참여인원','핵심 ④'],
+['확산','에이전트 운영 모델의 대학 간 공유','공유 사례 건수','Ⅲ-3 성과 확산']];
+document.getElementById('ef').innerHTML=E.map(e=>`<div><h3>${e[0]}</h3><em>${e[3]}</em><p>${e[1]}</p><small>측정: ${e[2]}</small></div>`).join('');
+}
+</script>
+
+
+</body></html>
